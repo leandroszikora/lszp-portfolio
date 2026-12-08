@@ -6,13 +6,10 @@
     "start": "2026",
     "end": "now",
     "bullets": [
-      "Construeixo la plataforma interna d'agents d'IA de Factorial: agents per a cada àrea de negoci que responen amb dades en temps real de l'empresa i documentació interna, utilitzats cada dia a tota l'empresa a través de Slack, una web app i MCP.",
-      "Vaig dissenyar i llançar un expert gateway que envia cada pregunta als experts de domini adequats i, quan cal, escala a un loop multi-step amb límit de temps — validat amb evals a cegues abans de passar a producció.",
-      "Vaig fer fiables els agents d'analytics sobre el data lake amb schema discovery per a text-to-SQL i catàlegs de taules curats, juntament amb l'equip d'Analytics.",
-      "Vaig construir la capa d'avaluació i observabilitat: avaluadors LLM-as-a-judge, datasets etiquetats i configuració de Langfuse com a codi.",
-      "Porto les operacions de la plataforma i la governança d'agents, inclosa la retirada d'agents segons l'ús mesurat."
+      "Construeixo la plataforma interna d'agents d'IA: agents per àrea de negoci que responen amb dades i documentació de l'empresa, utilitzats cada dia via Slack, web i MCP.",
+      "Vaig dissenyar el seu gateway d'enrutament a experts i la capa d'avaluació i observabilitat."
     ],
-    "tech": ["Python", "LangChain", "Langfuse", "FastAPI", "MCP", "Azure OpenAI", "Kubernetes", "Argo CD"]
+    "tech": ["Python", "LangChain", "Langfuse", "FastAPI", "MCP", "Kubernetes"]
   },
   {
     "title": "Senior Data Engineer",

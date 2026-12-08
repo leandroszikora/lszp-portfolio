@@ -6,13 +6,10 @@
     "start": "2026",
     "end": "now",
     "bullets": [
-      "Building Factorial's internal AI agent platform: agents for each business area that answer from live company data and internal docs, used daily across the company via Slack, a web app and MCP.",
-      "Designed and shipped an expert gateway that routes each question to the right domain experts, escalating to a time-boxed multi-step tool loop when needed — validated with blind evals before going to production.",
-      "Made analytics agents reliable on the data lake with text-to-SQL schema discovery and curated table catalogs, built with the Analytics team.",
-      "Built the evaluation and observability layer: LLM-as-a-judge evaluators, labelled datasets and Langfuse configuration as code.",
-      "Running platform operations and agent governance, including retiring agents based on measured usage."
+      "Building the internal AI agent platform: agents per business area that answer from live company data and docs, used daily via Slack, web and MCP.",
+      "Designed its expert-routing gateway and its evaluation and observability layer."
     ],
-    "tech": ["Python", "LangChain", "Langfuse", "FastAPI", "MCP", "Azure OpenAI", "Kubernetes", "Argo CD"]
+    "tech": ["Python", "LangChain", "Langfuse", "FastAPI", "MCP", "Kubernetes"]
   },
   {
     "title": "Senior Data Engineer",
