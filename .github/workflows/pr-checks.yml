@@ -1,0 +1,40 @@
+# Build the site and check its links on every pull request, so a broken build
+# or a dead link is caught before it reaches main and the deploy.
+#
+# Link-check settings live in lychee.toml. To reproduce locally:
+#   npm run build
+#   lychee --root-dir "$PWD/dist" \
+#     --remap "^https://leandroszikora\.dev/(.*)$ file://$PWD/dist/\$1" 'dist/**/*.html'
+#
+name: PR checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-links:
+    name: Build and check links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Same action the deploy runs, so this is the build that ships.
+      - name: Build with Astro
+        uses: withastro/action@v6
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --root-dir '${{ github.workspace }}/dist'
+            --remap '^https://leandroszikora\.dev/(.*)$ file://${{ github.workspace }}/dist/$1'
+            'dist/**/*.html'

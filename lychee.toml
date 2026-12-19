@@ -1,0 +1,26 @@
+# Link-check settings for the built site (dist/), read by lychee from the repo
+# root. Two flags need the checkout's absolute path, so the PR workflow passes
+# them itself: --root-dir, which resolves root-relative links (/es/,
+# /photo.jpg) inside dist/, and a --remap that points the site's absolute
+# self-links (canonical, hreflang) at the same build, so a pull request is
+# checked against its own pages, not production's.
+
+# Section anchors (#experience, #speaking…) are links too.
+include_fragments = "anchor-only"
+# /es/ and /ca/ resolve to their index.html, as GitHub Pages serves them.
+index_files = ["index.html"]
+
+exclude = [
+  # LinkedIn answers every automated request with status 999, so a check
+  # there can only fail; the profile link is verified by hand.
+  '^https://www\.linkedin\.com/',
+]
+
+remap = [
+  # A removed or private YouTube video still answers 200 on its watch page,
+  # so the check asks YouTube's oEmbed endpoint instead, which answers 4xx
+  # for those. It also answers 401 for a video whose owner turned embedding
+  # off: such a link would need an exclude here.
+  '^https://youtu\.be/([\w-]{11})$ https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=$1',
+  '^https://www\.youtube\.com/watch\?v=([\w-]{11})$ https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=$1',
+]

@@ -93,6 +93,14 @@ withastro/action@v6, deploy-pages@v5 — Node 24 majors; build + deploy to
 Pages). Repo Pages source is "GitHub Actions". GitHub account:
 `leandroszikora` (personal account only — never a work account).
 
+Every pull request runs `.github/workflows/pr-checks.yml`: the same
+`withastro/action` build, then `lycheeverse/lychee-action` over `dist/`
+(settings in `lychee.toml`). Self-links to `leandroszikora.dev` are remapped
+to the fresh build, YouTube links to the oEmbed endpoint (a removed video's
+watch page still answers 200), and LinkedIn is excluded (it answers bots
+with 999). A new outgoing link that fails there needs fixing or an exclude
+in `lychee.toml`, never a disabled check.
+
 Custom domain `leandroszikora.dev`: DNS at Cloudflare (A/AAAA to the four
 GitHub Pages IPs, `www` CNAME to `leandroszikora.github.io`), all records
 **DNS-only / grey cloud** — proxying before GitHub issues its certificate
