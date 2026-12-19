@@ -13,6 +13,7 @@ interface Props {
 }
 
 const { brand, ui, langLinks } = Astro.props;
+const currentLocale = langLinks.find((l) => l.current)?.code;
 ---
 
 <nav aria-label={ui.nav.label}>
@@ -36,6 +37,8 @@ const { brand, ui, langLinks } = Astro.props;
               hreflang={l.code}
               rel="alternate"
               lang={l.code}
+              data-goatcounter-click={`lang/${currentLocale}-to-${l.code}`}
+              data-goatcounter-title={`Language: ${l.label}`}
             >
               {l.label}
             </a>

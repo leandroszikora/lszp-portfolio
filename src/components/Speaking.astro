@@ -13,6 +13,14 @@ interface Props {
 }
 
 const { speaking, recommendation: rec, ui } = Astro.props;
+
+const slugify = (text: string): string =>
+  text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 ---
 
 <section id="speaking" data-reveal>
@@ -25,7 +33,12 @@ const { speaking, recommendation: rec, ui } = Astro.props;
           <h3>{talk.title}</h3>
           <p>{talk.description}</p>
           {talk.url && (
-            <a class="watch" href={talk.url}>
+            <a
+              class="watch"
+              href={talk.url}
+              data-goatcounter-click={`talk/${slugify(talk.title)}`}
+              data-goatcounter-title={talk.title}
+            >
               {ui.watch} <span class="ext" aria-hidden="true">↗</span>
             </a>
           )}

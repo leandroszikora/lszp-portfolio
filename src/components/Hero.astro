@@ -26,9 +26,21 @@ const photo = asset("photo.jpg");
       <h1>{profile.headline}</h1>
       <p class="tagline">{profile.tagline}</p>
       <div class="hero-links">
-        <a href={profile.linkedin}>linkedin <span class="ext" aria-hidden="true">↗</span></a>
-        <a href={profile.github}>github <span class="ext" aria-hidden="true">↗</span></a>
-        <a href={`mailto:${profile.email}`}>email <span class="ext" aria-hidden="true">↗</span></a>
+        <a
+          href={profile.linkedin}
+          data-goatcounter-click="ext/linkedin-hero"
+          data-goatcounter-title="LinkedIn (hero)"
+        >linkedin <span class="ext" aria-hidden="true">↗</span></a>
+        <a
+          href={profile.github}
+          data-goatcounter-click="ext/github-hero"
+          data-goatcounter-title="GitHub (hero)"
+        >github <span class="ext" aria-hidden="true">↗</span></a>
+        <a
+          href={`mailto:${profile.email}`}
+          data-goatcounter-click="ext/email-hero"
+          data-goatcounter-title="Email (hero)"
+        >email <span class="ext" aria-hidden="true">↗</span></a>
       </div>
     </div>
     <img
