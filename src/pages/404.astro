@@ -1,0 +1,113 @@
+---
+/* GitHub Pages serves this one 404.html for every missing URL on the
+   domain, whatever language its path was in, so the page cannot pick a
+   locale without JS: it says the same short thing once per locale, each
+   block linking to its own home page. */
+import Base from "../layouts/Base.astro";
+import { LOCALE_CODES, localeHref, type Locale } from "../i18n/locales";
+
+import profile from "../data/en/profile.json";
+import education from "../data/en/education.json";
+import en from "../data/en/ui.json";
+import es from "../data/es/ui.json";
+import ca from "../data/ca/ui.json";
+
+// `satisfies` turns a locale added to the table but missing here into a
+// type error instead of a silently absent block.
+const uiByLocale = { en, es, ca } satisfies Record<Locale, typeof en>;
+
+const blocks = LOCALE_CODES.map((code) => ({
+  code,
+  href: localeHref(code),
+  ...uiByLocale[code].notFound,
+}));
+
+const title = `404 — ${blocks.map((b) => b.title).join(" · ")}`;
+---
+
+<Base
+  locale="en"
+  profile={profile}
+  education={education}
+  siteName={en.siteName}
+  title={title}
+  description={en.notFound.text}
+  noindex
+>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href={localeHref("en")}>{profile.name.toLowerCase()}</a>
+    </header>
+    <main id="main" class="not-found">
+      <h1>404</h1>
+      <p class="kicker">
+        {
+          blocks.map((b, i) => (
+            <>
+              {i > 0 && " · "}
+              <span lang={b.code}>{b.title}</span>
+            </>
+          ))
+        }
+      </p>
+      {
+        blocks.map((b) => (
+          <section lang={b.code}>
+            <h2>{b.heading}</h2>
+            <p>{b.text}</p>
+            <a href={b.href} hreflang={b.code}>
+              <span aria-hidden="true">← </span>
+              {b.home}
+            </a>
+          </section>
+        ))
+      }
+    </main>
+  </div>
+</Base>
+
+<style>
+  .top {
+    padding: 1.5rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+  }
+  .brand {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .not-found {
+    padding: 4.5rem 0 5rem;
+  }
+  h1 {
+    font-size: clamp(4.5rem, 16vw, 7.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 1rem;
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 3rem;
+  }
+  section {
+    border-top: 1px solid var(--line);
+    padding: 1.75rem 0;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.4rem;
+  }
+  section p {
+    color: var(--ink-soft);
+    text-wrap: pretty;
+    margin-bottom: 0.9rem;
+  }
+  section a {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+  }
+</style>

@@ -22,5 +22,11 @@
   "source": "código",
   "analyticsNote": "Este sitio cuenta visitas y clics con GoatCounter, sin cookies ni datos personales.",
   "themeToggle": "Cambiar tema",
-  "langSwitch": { "label": "Idioma" }
+  "langSwitch": { "label": "Idioma" },
+  "notFound": {
+    "title": "Página no encontrada",
+    "heading": "Esta página no existe.",
+    "text": "Puede que el enlace esté roto o que la página se haya movido.",
+    "home": "Ir al portfolio en español"
+  }
 }
