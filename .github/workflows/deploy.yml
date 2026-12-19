@@ -1,6 +1,6 @@
 # Build and deploy the Astro portfolio to GitHub Pages.
 #
-# Site: https://leandroszikora.github.io/lszp-portfolio
+# Site: https://leandroszikora.dev
 #
 # One-time repo setup required: Pages source must be "GitHub Actions"
 # (Settings -> Pages -> Build and deployment -> Source), or via:
