@@ -19,13 +19,31 @@ const year = new Date().getFullYear();
 <footer>
   <p class="cta">{ui.cta}</p>
   <div class="links">
-    <a class="footer-email" href={`mailto:${profile.email}`}>{profile.email}</a>
-    <a href={profile.linkedin}>linkedin <span class="ext" aria-hidden="true">↗</span></a>
-    <a href={profile.github}>github <span class="ext" aria-hidden="true">↗</span></a>
+    <a
+      class="footer-email"
+      href={`mailto:${profile.email}`}
+      data-goatcounter-click="ext/email-footer"
+      data-goatcounter-title="Email (footer)"
+    >{profile.email}</a>
+    <a
+      href={profile.linkedin}
+      data-goatcounter-click="ext/linkedin-footer"
+      data-goatcounter-title="LinkedIn (footer)"
+    >linkedin <span class="ext" aria-hidden="true">↗</span></a>
+    <a
+      href={profile.github}
+      data-goatcounter-click="ext/github-footer"
+      data-goatcounter-title="GitHub (footer)"
+    >github <span class="ext" aria-hidden="true">↗</span></a>
   </div>
   <p class="fine">
     © {year} {profile.name} · {ui.builtWith}<span class="source-wrap"> ·
-    <a class="source" href={profile.repo}>{ui.source} <span class="ext" aria-hidden="true">↗</span></a></span> · {profile.location}
+    <a
+      class="source"
+      href={profile.repo}
+      data-goatcounter-click="ext/repo"
+      data-goatcounter-title="Source repository"
+    >{ui.source} <span class="ext" aria-hidden="true">↗</span></a></span> · {profile.location}
   </p>
 </footer>
 

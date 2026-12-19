@@ -194,5 +194,16 @@ const personSchema = {
       data-goatcounter="https://leandroszikora.goatcounter.com/count"
       async
       src="https://gc.zgo.at/count.js"></script>
+    <script is:inline>
+      window.addEventListener("beforeprint", function () {
+        if (!window.goatcounter || typeof window.goatcounter.count !== "function") return;
+        var lang = document.documentElement.lang || "en";
+        window.goatcounter.count({
+          path: "print/" + lang,
+          title: "Print CV (" + lang.toUpperCase() + ")",
+          event: true,
+        });
+      });
+    </script>
   </body>
 </html>
