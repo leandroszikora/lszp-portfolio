@@ -84,6 +84,12 @@ agent (its context is intact) rather than fixing it in the main loop.
 
 - `npm run dev` — local dev server
 - `npm run build` — production build into `dist/` (all locales + sitemap)
+- `npm run check` — `astro check`: type-checks the `.astro` files and their
+  Props against `tsconfig.json` (strict). Runs in CI on every pull request.
+  The `overrides` entry in `package.json` pins `@emnapi/runtime` under
+  `@napi-rs/wasm-runtime`: without it the check's language server loads a
+  mismatched emnapi pair and fails with "convertToTsx is not a function".
+  Remove it once `@astrojs/check` ships a fixed dependency tree.
 - `npm run preview` — serve the built site locally
 
 ## Deployment
@@ -94,9 +100,11 @@ Pages). Repo Pages source is "GitHub Actions". GitHub account:
 `leandroszikora` (personal account only — never a work account).
 
 Every pull request runs `.github/workflows/pr-checks.yml`: the same
-`withastro/action` build, then `lycheeverse/lychee-action` over `dist/`
-(settings in `lychee.toml`). Self-links to `leandroszikora.dev` are remapped
-to the fresh build, YouTube links to the oEmbed endpoint (a removed video's
+`withastro/action` build, then `npm run check` (`astro check`, strict
+TypeScript and component Props; a type error fails the PR), then
+`lycheeverse/lychee-action` over `dist/` (settings in `lychee.toml`).
+The deploy workflow does not run the type check; it only builds and deploys.
+Self-links to `leandroszikora.dev` are remapped to the fresh build, YouTube links to the oEmbed endpoint (a removed video's
 watch page still answers 200), and LinkedIn is excluded (it answers bots
 with 999). A new outgoing link that fails there needs fixing or an exclude
 in `lychee.toml`, never a disabled check.
