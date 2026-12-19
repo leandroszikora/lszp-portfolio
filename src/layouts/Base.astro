@@ -25,9 +25,13 @@ export interface Props {
   siteName: string;
   title?: string;
   description?: string;
+  /** A page with no URL of its own (the 404): kept out of search results,
+      and it claims no canonical, language alternates or Person entity,
+      since it is served at whatever broken URL was requested. */
+  noindex?: boolean;
 }
 
-const { locale, profile, education, siteName } = Astro.props;
+const { locale, profile, education, siteName, noindex = false } = Astro.props;
 const {
   title = `${profile.name} — ${profile.role}`,
   description = profile.tagline,
@@ -94,16 +98,21 @@ const personSchema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={profile.name} />
-    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href={asset("favicon.svg")} />
 
     <!-- Language alternates: one per locale, x-default on the primary one -->
     {
-      alternates.map((alt) => (
-        <link rel="alternate" hreflang={alt.code} href={alt.url} />
-      ))
+      !noindex && (
+        <>
+          {alternates.map((alt) => (
+            <link rel="alternate" hreflang={alt.code} href={alt.url} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={defaultUrl} />
+        </>
+      )
     }
-    <link rel="alternate" hreflang="x-default" href={defaultUrl} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -131,10 +140,14 @@ const personSchema = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(personSchema)}
-    />
+    {
+      !noindex && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(personSchema)}
+        />
+      )
+    }
   </head>
   <body>
     <slot />
