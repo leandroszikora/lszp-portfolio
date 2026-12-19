@@ -8,7 +8,7 @@ interface Props {
     location: string;
     repo: string;
   };
-  ui: { cta: string; builtWith: string; source: string };
+  ui: { cta: string; builtWith: string; source: string; analyticsNote: string };
 }
 
 const { profile, ui } = Astro.props;
@@ -45,6 +45,7 @@ const year = new Date().getFullYear();
       data-goatcounter-title="Source repository"
     >{ui.source} <span class="ext" aria-hidden="true">↗</span></a></span> · {profile.location}
   </p>
+  <p class="fine analytics-note">{ui.analyticsNote}</p>
 </footer>
 
 <style>
@@ -70,6 +71,9 @@ const year = new Date().getFullYear();
     font-family: var(--mono);
     font-size: 0.7rem;
     color: var(--ink-soft);
+  }
+  footer .fine.analytics-note {
+    margin-top: 0.4rem;
   }
   footer .fine .source {
     color: var(--ink-soft);

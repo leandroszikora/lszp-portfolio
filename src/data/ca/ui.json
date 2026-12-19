@@ -20,6 +20,7 @@
   "cta": "Parlem de dades.",
   "builtWith": "Fet amb Astro + Claude Code",
   "source": "codi",
+  "analyticsNote": "Aquest lloc compta visites i clics amb GoatCounter, sense cookies ni dades personals.",
   "themeToggle": "Canvia el tema",
   "langSwitch": { "label": "Idioma" }
 }
