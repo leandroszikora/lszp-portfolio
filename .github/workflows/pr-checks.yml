@@ -1,5 +1,6 @@
-# Build the site and check its links on every pull request, so a broken build
-# or a dead link is caught before it reaches main and the deploy.
+# Build the site, type-check it and check its links on every pull request, so a
+# broken build, a type error or a dead link is caught before it reaches main and
+# the deploy.
 #
 # Link-check settings live in lychee.toml. To reproduce locally:
 #   npm run build
@@ -29,6 +30,10 @@ jobs:
       # Same action the deploy runs, so this is the build that ships.
       - name: Build with Astro
         uses: withastro/action@v6
+
+      # Runs on the dependencies the action just installed; same script as `npm run check`.
+      - name: Type-check with Astro check
+        run: npm run check
 
       - name: Check links
         uses: lycheeverse/lychee-action@v2

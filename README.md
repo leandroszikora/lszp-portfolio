@@ -32,6 +32,7 @@ The split follows a simple rule: **agents** get self-contained build tasks they 
 ```sh
 npm run dev       # local dev server
 npm run build     # production build (all locales + sitemap) into dist/
+npm run check     # astro check: strict TypeScript and component Props
 npm run preview   # serve the built site locally
 ```
 
@@ -39,4 +40,4 @@ npm run preview   # serve the built site locally
 
 Every push to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site and deploys it to GitHub Pages. `main` is protected against force-pushes and deletion.
 
-Every pull request runs [`.github/workflows/pr-checks.yml`](.github/workflows/pr-checks.yml): the same Astro build, then a [lychee](https://lychee.cli.rs) link check over `dist/` (settings in [`lychee.toml`](lychee.toml)) — internal pages and section anchors against the fresh build, outgoing links against the live web, talk videos through YouTube's oEmbed so a removed video fails too.
+Every pull request runs [`.github/workflows/pr-checks.yml`](.github/workflows/pr-checks.yml): the same Astro build, then `npm run check` (a type error fails the pull request), then a [lychee](https://lychee.cli.rs) link check over `dist/` (settings in [`lychee.toml`](lychee.toml)) — internal pages and section anchors against the fresh build, outgoing links against the live web, talk videos through YouTube's oEmbed so a removed video fails too.
