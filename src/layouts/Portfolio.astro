@@ -20,6 +20,7 @@ interface Profile {
   tagline: string;
   about: string[];
   human?: string;
+  speakerBio: string;
   email: string;
   linkedin: string;
   github: string;
@@ -40,9 +41,13 @@ interface Job {
 
 interface Talk {
   where: string;
+  date: string;
+  language: string;
+  format: string;
   title: string;
   description: string;
   url?: string | null;
+  slides?: string | null;
 }
 
 interface EducationEntry {
@@ -74,6 +79,20 @@ interface Ui {
     education: string;
   };
   watch: string;
+  slides: string;
+  talkLanguage: string;
+  speakerKit: {
+    heading: string;
+    languages: string;
+    bioLabel: string;
+    copyBio: string;
+    copiedBio: string;
+    downloadPhoto: string;
+    invite: string;
+    inviteSubject: string;
+    inviteBody: string;
+    inviteHint: string;
+  };
   skipToContent: string;
   siteName: string;
   upcoming: string;
@@ -124,6 +143,8 @@ const langLinks = localeLinks(locale);
       <Experience experience={experience} ui={ui} />
       <Speaking
         speaking={speaking}
+        speakerBio={profile.speakerBio}
+        email={profile.email}
         recommendation={profile.recommendation}
         ui={ui}
       />

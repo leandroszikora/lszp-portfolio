@@ -198,6 +198,47 @@ const personSchema = {
       })();
     </script>
 
+    <!-- Speaker kit: copy third-person bio to clipboard with brief feedback. -->
+    <script is:inline>
+      (function () {
+        var btn = document.querySelector("[data-copy-bio]");
+        var bio = document.getElementById("speaker-bio-text");
+        if (!btn || !bio) return;
+        var status = document.querySelector("[data-copy-status]");
+        var resetTimer;
+        var markCopied = function () {
+          var copied = btn.getAttribute("data-copied-label") || "Copied";
+          var label = btn.getAttribute("data-copy-label") || "Copy bio";
+          btn.textContent = copied;
+          btn.setAttribute("data-copied", "true");
+          if (status) status.textContent = copied;
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            btn.textContent = label;
+            btn.removeAttribute("data-copied");
+            if (status) status.textContent = "";
+          }, 2000);
+        };
+        var selectBio = function () {
+          var sel = window.getSelection();
+          if (!sel) return;
+          sel.removeAllRanges();
+          var range = document.createRange();
+          range.selectNodeContents(bio);
+          sel.addRange(range);
+        };
+        btn.addEventListener("click", function () {
+          var text = bio.textContent ? bio.textContent.trim() : "";
+          if (!text) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markCopied, selectBio);
+          } else {
+            selectBio();
+          }
+        });
+      })();
+    </script>
+
     <!-- Analytics: GoatCounter. Cookieless and stores no personal data, so
          no consent banner is needed. Loaded async and last; if it is blocked
          or fails, nothing else on the page is affected. It ignores localhost,

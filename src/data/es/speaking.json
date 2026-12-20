@@ -1,32 +1,52 @@
 [
   {
     "where": "Databricks Data + AI Summit 2026 · San Francisco",
+    "date": "Jun 2026",
+    "language": "EN",
+    "format": "Charla",
     "title": "Phar Lakehouse: The Evolution of Our Data Market",
     "description": "Cómo convertimos storage, autenticación y governance fragmentados en un proceso unificado y automatizado con Unity Catalog y Terraform.",
-    "url": "https://youtu.be/Kgf6ewpHxKs"
+    "url": "https://youtu.be/Kgf6ewpHxKs",
+    "slides": null
   },
   {
     "where": "Netcoreconf 2024 · Microsoft Ibérica, Madrid",
+    "date": "Nov 2024",
+    "language": "ES",
+    "format": "Charla",
     "title": "La revolución de datos de Lidl Plus con Databricks Unity Catalog",
     "description": "La revolución de datos detrás de Lidl Plus, impulsada por Databricks Unity Catalog.",
-    "url": "https://youtu.be/LcQqgkrlHz0"
+    "url": "https://youtu.be/LcQqgkrlHz0",
+    "slides": null
   },
   {
     "where": "DAIS 2026 Braindate · Anfitrión",
+    "date": "Jun 2026",
+    "language": "EN",
+    "format": "Mesa redonda",
     "title": "Challenges in Data Governance for AI Development",
     "description": "Mesa redonda entre pares sobre cómo alinear el governance con el desarrollo acelerado de IA.",
-    "url": null
+    "url": null,
+    "slides": null
   },
   {
     "where": "Sirviendo Código · Comunidad",
+    "date": "Ene 2025",
+    "language": "ES",
+    "format": "Charla comunitaria",
     "title": "Aumenta la eficiencia de tus pipelines de datos con Apache Airflow",
     "description": "Junto a Erika Paola Ortiz — nominada en los premios del primer aniversario de la comunidad.",
-    "url": "https://youtu.be/SjeGVuHap7Y"
+    "url": "https://youtu.be/SjeGVuHap7Y",
+    "slides": null
   },
   {
     "where": "Data Engineering Latam · Comunidad",
+    "date": "Oct 2022",
+    "language": "ES",
+    "format": "Charla comunitaria",
     "title": "Creando componentes personalizados en Apache Airflow",
     "description": "Construyendo componentes custom de Airflow, para la comunidad de datos de Latinoamérica.",
-    "url": "https://www.youtube.com/watch?v=5BvbjjWnUF4"
+    "url": "https://www.youtube.com/watch?v=5BvbjjWnUF4",
+    "slides": null
   }
 ]

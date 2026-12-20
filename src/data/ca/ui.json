@@ -13,6 +13,20 @@
     "education": "Educació i certificacions"
   },
   "watch": "veure",
+  "slides": "diapositives",
+  "talkLanguage": "Idioma de la xerrada",
+  "speakerKit": {
+    "heading": "Kit de ponent",
+    "languages": "Xerrades en EN · ES · CA",
+    "bioLabel": "Bio curta (tercera persona)",
+    "copyBio": "Copia la bio",
+    "copiedBio": "Copiada",
+    "downloadPhoto": "Descarrega la foto",
+    "invite": "Convida'm a fer una xerrada",
+    "inviteSubject": "Invitació per fer una xerrada",
+    "inviteBody": "Hola Leandro,\n\nM'agradaria convidar-te a fer una xerrada a:\n- Esdeveniment:\n- Data i lloc (o en remot):\n- Format i durada:\n- Audiència i idioma (EN/ES/CA):\n",
+    "inviteHint": "Indica esdeveniment, data, format i idioma (EN/ES/CA)."
+  },
   "skipToContent": "Vés al contingut",
   "siteName": "Leandro Szikora — Portfolio",
   "upcoming": "properament",

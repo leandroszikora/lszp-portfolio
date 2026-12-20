@@ -1,32 +1,52 @@
 [
   {
     "where": "Databricks Data + AI Summit 2026 · San Francisco",
+    "date": "Juny 2026",
+    "language": "EN",
+    "format": "Xerrada",
     "title": "Phar Lakehouse: The Evolution of Our Data Market",
     "description": "Com vam convertir un emmagatzematge, una autenticació i un governance fragmentats en un procés unificat i automatitzat amb Unity Catalog i Terraform.",
-    "url": "https://youtu.be/Kgf6ewpHxKs"
+    "url": "https://youtu.be/Kgf6ewpHxKs",
+    "slides": null
   },
   {
     "where": "Netcoreconf 2024 · Microsoft Ibérica, Madrid",
+    "date": "Nov 2024",
+    "language": "ES",
+    "format": "Xerrada",
     "title": "La revolución de datos de Lidl Plus con Databricks Unity Catalog",
     "description": "La revolució de dades que hi ha darrere de Lidl Plus, impulsada per Databricks Unity Catalog.",
-    "url": "https://youtu.be/LcQqgkrlHz0"
+    "url": "https://youtu.be/LcQqgkrlHz0",
+    "slides": null
   },
   {
     "where": "DAIS 2026 Braindate · Amfitrió",
+    "date": "Juny 2026",
+    "language": "EN",
+    "format": "Taula rodona",
     "title": "Challenges in Data Governance for AI Development",
     "description": "Taula rodona entre iguals sobre com alinear el governance amb el desenvolupament accelerat d'IA.",
-    "url": null
+    "url": null,
+    "slides": null
   },
   {
     "where": "Sirviendo Código · Comunitat",
+    "date": "Gen 2025",
+    "language": "ES",
+    "format": "Xerrada comunitària",
     "title": "Aumenta la eficiencia de tus pipelines de datos con Apache Airflow",
     "description": "Amb Erika Paola Ortiz — nominada als premis del primer aniversari de la comunitat.",
-    "url": "https://youtu.be/SjeGVuHap7Y"
+    "url": "https://youtu.be/SjeGVuHap7Y",
+    "slides": null
   },
   {
     "where": "Data Engineering Latam · Comunitat",
+    "date": "Oct 2022",
+    "language": "ES",
+    "format": "Xerrada comunitària",
     "title": "Creando componentes personalizados en Apache Airflow",
     "description": "Construint components personalitzats d'Airflow, per a la comunitat de dades de Llatinoamèrica.",
-    "url": "https://www.youtube.com/watch?v=5BvbjjWnUF4"
+    "url": "https://www.youtube.com/watch?v=5BvbjjWnUF4",
+    "slides": null
   }
 ]

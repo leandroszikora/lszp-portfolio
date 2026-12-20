@@ -1,18 +1,48 @@
 ---
+import { asset } from "../i18n/locales";
+
 interface Talk {
   where: string;
+  date: string;
+  language: string;
+  format: string;
   title: string;
   description: string;
   url?: string | null;
+  slides?: string | null;
+}
+
+interface SpeakerKitUi {
+  heading: string;
+  languages: string;
+  bioLabel: string;
+  copyBio: string;
+  copiedBio: string;
+  downloadPhoto: string;
+  invite: string;
+  inviteSubject: string;
+  inviteBody: string;
+  inviteHint: string;
 }
 
 interface Props {
   speaking: Talk[];
+  speakerBio: string;
+  email: string;
   recommendation?: { quote: string; author: string; authorRole: string };
-  ui: { sections: { speaking: string }; watch: string };
+  ui: {
+    sections: { speaking: string };
+    watch: string;
+    slides: string;
+    talkLanguage: string;
+    speakerKit: SpeakerKitUi;
+  };
 }
 
-const { speaking, recommendation: rec, ui } = Astro.props;
+const { speaking, speakerBio, email, recommendation: rec, ui } = Astro.props;
+
+const photo = asset("photo.jpg");
+const inviteHref = `mailto:${email}?subject=${encodeURIComponent(ui.speakerKit.inviteSubject)}&body=${encodeURIComponent(ui.speakerKit.inviteBody)}`;
 
 const slugify = (text: string): string =>
   text
@@ -29,23 +59,90 @@ const slugify = (text: string): string =>
     {
       speaking.map((talk) => (
         <article class="talk">
-          <p class="where">{talk.where}</p>
+          <div class="talk-meta">
+            <p class="where">{talk.where}</p>
+            <div class="talk-tags">
+              <span class="talk-date">{talk.date}</span>
+              <span class="talk-chip">{talk.format}</span>
+              <span
+                class="talk-chip talk-lang"
+                aria-label={`${ui.talkLanguage}: ${talk.language}`}
+              >
+                {talk.language}
+              </span>
+            </div>
+          </div>
           <h3>{talk.title}</h3>
           <p>{talk.description}</p>
-          {talk.url && (
-            <a
-              class="watch"
-              href={talk.url}
-              data-goatcounter-click={`talk/${slugify(talk.title)}`}
-              data-goatcounter-title={talk.title}
-            >
-              {ui.watch} <span class="ext" aria-hidden="true">↗</span>
-            </a>
+          {(talk.url || talk.slides) && (
+            <div class="talk-links">
+              {talk.url && (
+                <a
+                  class="talk-link watch"
+                  href={talk.url}
+                  data-goatcounter-click={`talk/${slugify(talk.title)}`}
+                  data-goatcounter-title={talk.title}
+                >
+                  {ui.watch} <span class="ext" aria-hidden="true">↗</span>
+                </a>
+              )}
+              {talk.slides && (
+                <a
+                  class="talk-link slides"
+                  href={talk.slides}
+                  data-goatcounter-click={`talk-slides/${slugify(talk.title)}`}
+                  data-goatcounter-title={`${talk.title} (slides)`}
+                >
+                  {ui.slides} <span class="ext" aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
           )}
         </article>
       ))
     }
   </div>
+
+  <aside class="speaker-kit" aria-labelledby="speaker-kit-heading">
+    <div class="kit-head">
+      <h3 id="speaker-kit-heading">{ui.speakerKit.heading}</h3>
+      <span class="kit-langs">{ui.speakerKit.languages}</span>
+    </div>
+    <p class="kit-label">{ui.speakerKit.bioLabel}</p>
+    <p class="kit-bio" id="speaker-bio-text">{speakerBio}</p>
+    <div class="kit-actions">
+      <button
+        type="button"
+        class="kit-btn"
+        data-copy-bio
+        data-copy-label={ui.speakerKit.copyBio}
+        data-copied-label={ui.speakerKit.copiedBio}
+        data-goatcounter-click="speaker-kit/copy-bio"
+        data-goatcounter-title="Copy speaker bio"
+      >
+        {ui.speakerKit.copyBio}
+      </button>
+      <a
+        class="kit-btn"
+        href={photo}
+        download="leandro-szikora.jpg"
+        data-goatcounter-click="speaker-kit/download-photo"
+        data-goatcounter-title="Download speaker photo"
+      >
+        {ui.speakerKit.downloadPhoto} <span class="ext" aria-hidden="true">↓</span>
+      </a>
+      <a
+        class="kit-btn kit-btn-primary"
+        href={inviteHref}
+        data-goatcounter-click="speaker-kit/invite"
+        data-goatcounter-title="Invite me to speak"
+      >
+        {ui.speakerKit.invite} <span class="ext" aria-hidden="true">↗</span>
+      </a>
+      <span class="visually-hidden" aria-live="polite" data-copy-status></span>
+    </div>
+    <p class="kit-hint">{ui.speakerKit.inviteHint}</p>
+  </aside>
 
   {
     rec && (
@@ -98,13 +195,48 @@ const slugify = (text: string): string =>
       transform: none;
     }
   }
+  .talk-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.45rem;
+  }
   .talk .where {
     font-family: var(--mono);
     font-size: 0.72rem;
     color: var(--accent);
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    margin-bottom: 0.4rem;
+  }
+  .talk-tags {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .talk-date {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    margin-right: 0.15rem;
+  }
+  .talk-chip {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    background: var(--chip-bg);
+    color: var(--ink-soft);
+    padding: 0.14rem 0.5rem;
+    border-radius: 3px;
+    line-height: 1.4;
+  }
+  .talk-lang {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 500;
   }
   .talk h3 {
     font-size: 1.05rem;
@@ -114,11 +246,109 @@ const slugify = (text: string): string =>
     font-size: 0.92rem;
     color: var(--ink-soft);
   }
-  .talk .watch {
+  .talk-links {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-top: 0.55rem;
+  }
+  .talk-link {
     display: inline-block;
-    margin-top: 0.5rem;
     font-family: var(--mono);
     font-size: 0.75rem;
+  }
+  .speaker-kit {
+    margin-top: 1.75rem;
+    padding: 1.4rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+  }
+  .kit-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+  }
+  .kit-head h3 {
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+  }
+  .kit-langs {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .kit-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+  .kit-bio {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .kit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.1rem;
+  }
+  .kit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    line-height: 1.2;
+    padding: 0.48rem 0.85rem;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: var(--chip-bg);
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .kit-btn:hover,
+  .kit-btn:focus-visible {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .kit-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .kit-btn[data-copied="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .kit-btn-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--paper);
+  }
+  .kit-btn-primary:hover,
+  .kit-btn-primary:focus-visible {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .kit-hint {
+    margin-top: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
   }
   .quote {
     margin-top: 2.25rem;

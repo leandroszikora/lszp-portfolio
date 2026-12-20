@@ -14,6 +14,7 @@
     "Aquest lloc web és, a més, un exemple real de com construeixo amb IA: dissenyat i desenvolupat amb Claude Code fent servir un sistema multiagent — agents especialitzats per al frontend i el CI/CD, més una skill pròpia que m'entrevista per mantenir el contingut al dia. El codi és públic a GitHub, amb l'enllaç al peu de pàgina."
   ],
   "human": "Fora d'hores: futbol 🇦🇷, mate i cafè (no cal triar), col·lecciono manga i perfums, recorro a peu cada ciutat que visito — i faig de voluntari en un refugi de gats, on les meves dues gates aproven plenament les meves decisions professionals.",
+  "speakerBio": "Leandro Szikora Panaia és Staff ML Engineer a Factorial (Barcelona), on construeix una plataforma interna d'agents d'IA sobre les dades de l'empresa. Amb més de set anys d'experiència entre l'Argentina i Espanya, ha dissenyat plataformes de dades de punta a punta — des de pipelines IoT fins a lakehouses enterprise — i va liderar l'equip de Data Engineering de la Phar Data Platform (Lidl Plus) a Schwarz Digits Spain. Fa xerrades sobre plataformes de dades, data mesh amb Unity Catalog i agents d'IA en producció en anglès, castellà i català.",
   "recommendation": {
     "quote": "His data pipelines and tools knowledge and his great ability to learn fast… was decisive for the success of the project.",
     "author": "Oscar Pulido",
