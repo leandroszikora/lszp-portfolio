@@ -150,6 +150,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; }
   .lang-switch,
   .lang-switch > *,
   .watch,
+  .talk-links,
+  .speaker-kit,
   .hero-links,
   .source-wrap,
   .skip-link,

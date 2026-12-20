@@ -13,6 +13,20 @@
     "education": "Educación y certificaciones"
   },
   "watch": "ver",
+  "slides": "diapositivas",
+  "talkLanguage": "Idioma de la charla",
+  "speakerKit": {
+    "heading": "Kit de ponente",
+    "languages": "Charlas en EN · ES · CA",
+    "bioLabel": "Bio corta (tercera persona)",
+    "copyBio": "Copiar bio",
+    "copiedBio": "Copiada",
+    "downloadPhoto": "Descargar foto",
+    "invite": "Invítame a dar una charla",
+    "inviteSubject": "Invitación para dar una charla",
+    "inviteBody": "Hola Leandro,\n\nMe gustaría invitarte a dar una charla en:\n- Evento:\n- Fecha y lugar (o remoto):\n- Formato y duración:\n- Audiencia e idioma (EN/ES/CA):\n",
+    "inviteHint": "Indica evento, fecha, formato e idioma (EN/ES/CA)."
+  },
   "skipToContent": "Ir al contenido",
   "siteName": "Leandro Szikora — Portfolio",
   "upcoming": "próximamente",

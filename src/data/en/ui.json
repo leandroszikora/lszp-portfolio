@@ -13,6 +13,20 @@
     "education": "Education & Certifications"
   },
   "watch": "watch",
+  "slides": "slides",
+  "talkLanguage": "Talk language",
+  "speakerKit": {
+    "heading": "Speaker kit",
+    "languages": "Speaks in EN · ES · CA",
+    "bioLabel": "Short bio (third person)",
+    "copyBio": "Copy bio",
+    "copiedBio": "Copied",
+    "downloadPhoto": "Download photo",
+    "invite": "Invite me to speak",
+    "inviteSubject": "Speaking invitation",
+    "inviteBody": "Hi Leandro,\n\nI'd love to invite you to speak at:\n- Event:\n- Date & location (or remote):\n- Format & length:\n- Audience & language (EN/ES/CA):\n",
+    "inviteHint": "Include event, date, format and language (EN/ES/CA)."
+  },
   "skipToContent": "Skip to content",
   "siteName": "Leandro Szikora — Portfolio",
   "upcoming": "upcoming",
