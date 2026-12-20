@@ -1,0 +1,356 @@
+---
+import Base from "./Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import CaseDiagram from "../components/CaseDiagram.astro";
+import {
+  localeHref,
+  localeLinks,
+  localePageHref,
+  type Locale,
+} from "../i18n/locales";
+
+export interface CaseStudyData {
+  slug: string;
+  year: string;
+  contextLabel: string;
+  title: string;
+  summary: string;
+  tech: string[];
+  diagram: "unity-catalog-mesh" | "ai-agent-platform" | "multi-agent-portfolio";
+  diagramAlt: string;
+  diagramCaption: string;
+  diagramLabels: Record<string, string | undefined>;
+  context: string[];
+  constraints: string[];
+  decisions: { title: string; detail: string }[];
+  outcome: string[];
+  links: { label: string; url: string }[];
+}
+
+interface Props {
+  locale: Locale;
+  study: CaseStudyData;
+  allCases: CaseStudyData[];
+  profile: {
+    name: string;
+    role: string;
+    location: string;
+    tagline: string;
+    email: string;
+    linkedin: string;
+    github: string;
+    repo: string;
+  };
+  education: { school: string };
+  ui: {
+    nav: {
+      label: string;
+      about: string;
+      experience: string;
+      systems: string;
+      speaking: string;
+      education: string;
+    };
+    skipToContent: string;
+    siteName: string;
+    cta: string;
+    builtWith: string;
+    source: string;
+    analyticsNote: string;
+    themeToggle: string;
+    langSwitch: { label: string };
+    systems: {
+      back: string;
+      headings: {
+        context: string;
+        constraints: string;
+        decisions: string;
+        outcome: string;
+        related: string;
+        moreCases: string;
+      };
+    };
+  };
+}
+
+const { locale, study, allCases, profile, education, ui } = Astro.props;
+const pageSubpath = `cases/${study.slug}/`;
+const homeHref = localeHref(locale);
+const langLinks = localeLinks(locale, pageSubpath);
+const otherCases = allCases.filter((c) => c.slug !== study.slug);
+---
+
+<Base
+  locale={locale}
+  profile={profile}
+  education={education}
+  siteName={ui.siteName}
+  title={`${study.title} — ${profile.name}`}
+  description={study.summary}
+  path={pageSubpath}
+  ogType="article"
+>
+  <a class="skip-link" href="#main">{ui.skipToContent}</a>
+  <div class="wrap">
+    <Nav brand={profile.name} ui={ui} langLinks={langLinks} homeHref={homeHref} />
+
+    <main id="main" class="case-main">
+      <p class="back-wrap">
+        <a href={`${homeHref}#systems`} class="back-link">
+          <span aria-hidden="true">←</span> {ui.systems.back}
+        </a>
+      </p>
+
+      <header class="case-header">
+        <p class="kicker">
+          {study.year} · {study.contextLabel}
+        </p>
+        <h1>{study.title}</h1>
+        <p class="lead">{study.summary}</p>
+        <div class="chips">
+          {study.tech.map((t) => <span class="chip">{t}</span>)}
+        </div>
+      </header>
+
+      <CaseDiagram
+        diagram={study.diagram}
+        alt={study.diagramAlt}
+        caption={study.diagramCaption}
+        labels={study.diagramLabels}
+      />
+
+      <section class="case-section">
+        <h2><span class="idx">01</span>{ui.systems.headings.context}</h2>
+        {study.context.map((p) => <p>{p}</p>)}
+      </section>
+
+      <section class="case-section">
+        <h2><span class="idx">02</span>{ui.systems.headings.constraints}</h2>
+        <ul class="bullet-list">
+          {study.constraints.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <h2><span class="idx">03</span>{ui.systems.headings.decisions}</h2>
+        <div class="decisions">
+          {
+            study.decisions.map((d) => (
+              <article class="decision">
+                <h3>{d.title}</h3>
+                <p>{d.detail}</p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2><span class="idx">04</span>{ui.systems.headings.outcome}</h2>
+        {study.outcome.map((p) => <p>{p}</p>)}
+      </section>
+
+      {
+        study.links.length > 0 && (
+          <section class="case-section">
+            <h2>{ui.systems.headings.related}</h2>
+            <ul class="related-links">
+              {study.links.map((link) => (
+                <li>
+                  <a href={link.url}>
+                    {link.label} <span class="ext" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <nav class="more-cases" aria-label={ui.systems.headings.moreCases}>
+        <p class="more-label">{ui.systems.headings.moreCases}</p>
+        <div class="more-grid">
+          {
+            otherCases.map((other) => (
+              <a
+                class="more-card"
+                href={localePageHref(locale, `cases/${other.slug}/`)}
+              >
+                <span class="more-meta">{other.year}</span>
+                <span class="more-title">{other.title}</span>
+              </a>
+            ))
+          }
+        </div>
+      </nav>
+    </main>
+
+    <Footer profile={profile} ui={ui} />
+  </div>
+</Base>
+
+<style>
+  .case-main {
+    padding: 2.5rem 0 2rem;
+  }
+  .back-wrap {
+    margin-bottom: 1.75rem;
+  }
+  .back-link {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+  }
+  .back-link:hover {
+    color: var(--accent);
+  }
+  .case-header {
+    padding-bottom: 0.5rem;
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.65rem;
+    font-variant-numeric: tabular-nums;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+  .lead {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 39rem;
+    margin-bottom: 1.25rem;
+    text-wrap: pretty;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .chip {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+    background: var(--chip-bg);
+    color: var(--ink-soft);
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+  }
+  .case-section {
+    padding: 2rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .case-section h2 {
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .case-section h2 .idx {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    vertical-align: super;
+    margin-right: 0.5rem;
+  }
+  .case-section p {
+    font-size: 0.98rem;
+    color: var(--ink-soft);
+    max-width: 40rem;
+    margin-bottom: 0.9rem;
+    text-wrap: pretty;
+  }
+  .case-section p:last-child {
+    margin-bottom: 0;
+  }
+  .bullet-list li {
+    padding-left: 1.15rem;
+    position: relative;
+    font-size: 0.96rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.6rem;
+    max-width: 40rem;
+  }
+  .bullet-list li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+  .decisions {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .decision {
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper);
+  }
+  .decision h3 {
+    font-size: 1.02rem;
+    margin-bottom: 0.4rem;
+    color: var(--ink);
+  }
+  .decision p {
+    font-size: 0.94rem;
+    margin-bottom: 0;
+  }
+  .related-links li {
+    margin-bottom: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+  }
+  .more-cases {
+    margin-top: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .more-label {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.9rem;
+  }
+  .more-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.75rem;
+  }
+  .more-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.95rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .more-card:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    text-decoration: none;
+  }
+  .more-meta {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .more-title {
+    font-family: var(--display);
+    font-size: 0.98rem;
+    font-weight: 600;
+  }
+</style>

@@ -4,24 +4,44 @@ import type { LocaleLink } from "../i18n/locales";
 interface Props {
   brand: string;
   ui: {
-    nav: { label: string; about: string; experience: string; speaking: string; education: string };
+    nav: {
+      label: string;
+      about: string;
+      experience: string;
+      systems: string;
+      speaking: string;
+      education: string;
+    };
     themeToggle: string;
     /** Group label for the language switcher ("Language" / "Idioma"). */
     langSwitch: { label: string };
   };
   langLinks: LocaleLink[];
+  /** When set (e.g. on case-study pages), brand and section links point back
+      to the locale's home page instead of in-page anchors. */
+  homeHref?: string;
 }
 
-const { brand, ui, langLinks } = Astro.props;
+const { brand, ui, langLinks, homeHref = "" } = Astro.props;
 const currentLocale = langLinks.find((l) => l.current)?.code;
+const sectionHref = (id: string) => `${homeHref}#${id}`;
 ---
 
 <nav aria-label={ui.nav.label}>
-  <span class="brand">{brand.toLowerCase()}</span>
-  <a href="#about">{ui.nav.about}</a>
-  <a href="#experience">{ui.nav.experience}</a>
-  <a href="#speaking">{ui.nav.speaking}</a>
-  <a href="#education">{ui.nav.education}</a>
+  {
+    homeHref ? (
+      <a class="brand" href={homeHref}>
+        {brand.toLowerCase()}
+      </a>
+    ) : (
+      <span class="brand">{brand.toLowerCase()}</span>
+    )
+  }
+  <a href={sectionHref("about")}>{ui.nav.about}</a>
+  <a href={sectionHref("experience")}>{ui.nav.experience}</a>
+  <a href={sectionHref("systems")}>{ui.nav.systems}</a>
+  <a href={sectionHref("speaking")}>{ui.nav.speaking}</a>
+  <a href={sectionHref("education")}>{ui.nav.education}</a>
   <div class="nav-actions">
     <div class="lang-switch" role="group" aria-label={ui.langSwitch.label}>
       {

@@ -1,0 +1,32 @@
+---
+import CaseStudy, { type CaseStudyData } from "../../../layouts/CaseStudy.astro";
+
+import profile from "../../../data/ca/profile.json";
+import education from "../../../data/ca/education.json";
+import casesData from "../../../data/ca/cases.json";
+import ui from "../../../data/ca/ui.json";
+
+export function getStaticPaths() {
+  const studies = casesData.cases as CaseStudyData[];
+  return studies.map((study) => ({
+    params: { slug: study.slug },
+    props: { study, allCases: studies },
+  }));
+}
+
+interface Props {
+  study: CaseStudyData;
+  allCases: CaseStudyData[];
+}
+
+const { study, allCases } = Astro.props;
+---
+
+<CaseStudy
+  locale="ca"
+  study={study}
+  allCases={allCases}
+  profile={profile}
+  education={education}
+  ui={ui}
+/>

@@ -3,6 +3,7 @@ import Portfolio from "../layouts/Portfolio.astro";
 
 import profile from "../data/en/profile.json";
 import experience from "../data/en/experience.json";
+import casesData from "../data/en/cases.json";
 import speaking from "../data/en/speaking.json";
 import education from "../data/en/education.json";
 import certifications from "../data/en/certifications.json";
@@ -13,6 +14,8 @@ import ui from "../data/en/ui.json";
   locale="en"
   profile={profile}
   experience={experience}
+  cases={casesData.cases}
+  selectedSystems={casesData.selectedSystems}
   speaking={speaking}
   education={education}
   certifications={certifications}
