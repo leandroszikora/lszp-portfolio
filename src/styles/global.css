@@ -181,7 +181,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; }
   .cert,
   .talk,
   .edu-main,
-  .quote {
+  .quote,
+  .case-card,
+  .decision,
+  .diagram-figure,
+  .systems-table tr {
     break-inside: avoid;
     page-break-inside: avoid;
   }

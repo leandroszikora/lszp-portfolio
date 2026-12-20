@@ -25,13 +25,24 @@ export interface Props {
   siteName: string;
   title?: string;
   description?: string;
+  /** Locale-relative page path (e.g. "cases/unity-catalog-data-mesh/"). */
+  path?: string;
+  ogType?: "website" | "article";
   /** A page with no URL of its own (the 404): kept out of search results,
       and it claims no canonical, language alternates or Person entity,
       since it is served at whatever broken URL was requested. */
   noindex?: boolean;
 }
 
-const { locale, profile, education, siteName, noindex = false } = Astro.props;
+const {
+  locale,
+  profile,
+  education,
+  siteName,
+  path = "",
+  ogType = "website",
+  noindex = false,
+} = Astro.props;
 const {
   title = `${profile.name} — ${profile.role}`,
   description = profile.tagline,
@@ -40,11 +51,11 @@ const {
 // Every locale-aware URL is derived from the locale table, so adding a
 // language never means touching this file.
 const site = Astro.site;
-const canonical = localeAbsUrl(locale, site);
-const defaultUrl = localeAbsUrl(DEFAULT_LOCALE, site);
+const canonical = localeAbsUrl(locale, site, path);
+const defaultUrl = localeAbsUrl(DEFAULT_LOCALE, site, path);
 const alternates = LOCALE_CODES.map((code) => ({
   code,
-  url: localeAbsUrl(code, site),
+  url: localeAbsUrl(code, site, path),
   ogLocale: LOCALES[code].ogLocale,
 }));
 
@@ -115,7 +126,7 @@ const personSchema = {
     }
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

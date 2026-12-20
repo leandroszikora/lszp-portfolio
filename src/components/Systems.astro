@@ -1,0 +1,299 @@
+---
+import { localePageHref, type Locale } from "../i18n/locales";
+
+export interface CaseSummary {
+  slug: string;
+  year: string;
+  contextLabel: string;
+  title: string;
+  summary: string;
+  tech: string[];
+}
+
+export interface SelectedSystem {
+  year: string;
+  system: string;
+  context: string;
+  stack: string[];
+  caseSlug: string | null;
+}
+
+interface Props {
+  locale: Locale;
+  cases: CaseSummary[];
+  selectedSystems: SelectedSystem[];
+  ui: {
+    sections: { systems: string };
+    systems: {
+      caseStudiesTitle: string;
+      readCase: string;
+      selectedTitle: string;
+      selectedSubtitle: string;
+      table: {
+        year: string;
+        system: string;
+        context: string;
+        stack: string;
+        caseStudy: string;
+        read: string;
+        none: string;
+      };
+    };
+  };
+}
+
+const { locale, cases, selectedSystems, ui } = Astro.props;
+const caseUrl = (slug: string) => localePageHref(locale, `cases/${slug}/`);
+---
+
+<section id="systems" data-reveal>
+  <h2><span class="idx">03</span>{ui.sections.systems}</h2>
+
+  <h3 class="subhead">{ui.systems.caseStudiesTitle}</h3>
+  <div class="cases-grid">
+    {
+      cases.map((item) => (
+        <article class="case-card">
+          <p class="case-meta">
+            <span>{item.year}</span> · <span>{item.contextLabel}</span>
+          </p>
+          <h4>
+            <a
+              href={caseUrl(item.slug)}
+              data-goatcounter-click={`case/${item.slug}`}
+              data-goatcounter-title={item.title}
+            >
+              {item.title}
+            </a>
+          </h4>
+          <p class="case-summary">{item.summary}</p>
+          <div class="chips">
+            {item.tech.slice(0, 4).map((t) => (
+              <span class="chip">{t}</span>
+            ))}
+          </div>
+          <a
+            class="read-link"
+            href={caseUrl(item.slug)}
+            data-goatcounter-click={`case/${item.slug}`}
+            data-goatcounter-title={item.title}
+          >
+            {ui.systems.readCase} <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="selected-wrap">
+    <h3 class="subhead">{ui.systems.selectedTitle}</h3>
+    <p class="selected-sub">{ui.systems.selectedSubtitle}</p>
+    <div class="table-scroll">
+      <table class="systems-table">
+        <thead>
+          <tr>
+            <th scope="col">{ui.systems.table.year}</th>
+            <th scope="col">{ui.systems.table.system}</th>
+            <th scope="col">{ui.systems.table.context}</th>
+            <th scope="col">{ui.systems.table.stack}</th>
+            <th scope="col">{ui.systems.table.caseStudy}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            selectedSystems.map((row) => (
+              <tr>
+                <td class="col-year">{row.year}</td>
+                <td class="col-system">{row.system}</td>
+                <td class="col-context">{row.context}</td>
+                <td class="col-stack">{row.stack.join(" · ")}</td>
+                <td class="col-case">
+                  {row.caseSlug ? (
+                    <a
+                      href={caseUrl(row.caseSlug)}
+                      data-goatcounter-click={`case-table/${row.caseSlug}`}
+                      data-goatcounter-title={row.system}
+                    >
+                      {ui.systems.table.read} <span aria-hidden="true">→</span>
+                    </a>
+                  ) : (
+                    <span class="muted">{ui.systems.table.none}</span>
+                  )}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: 3.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.75rem;
+  }
+  h2 .idx {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    vertical-align: super;
+    margin-right: 0.5rem;
+  }
+  .subhead {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+  }
+  .cases-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .case-card {
+    background: var(--paper);
+    padding: 1.4rem 1.5rem;
+    transition: background-color 0.2s ease;
+  }
+  .case-card:hover {
+    background: var(--accent-soft);
+  }
+  .case-meta {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .case-card h4 {
+    font-family: var(--display);
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.4rem;
+  }
+  .case-card h4 a {
+    color: var(--ink);
+  }
+  .case-card h4 a:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .case-summary {
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.85rem;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+  }
+  .chip {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    background: var(--chip-bg);
+    color: var(--ink-soft);
+    padding: 0.18rem 0.5rem;
+    border-radius: 3px;
+  }
+  .read-link {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+  }
+  .selected-wrap {
+    margin-top: 2.75rem;
+  }
+  .selected-sub {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin-top: -0.5rem;
+    margin-bottom: 1.1rem;
+  }
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .systems-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    text-align: left;
+  }
+  .systems-table th {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: var(--chip-bg);
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .systems-table td {
+    padding: 0.75rem 0.85rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .systems-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .col-year {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .col-system {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .col-context {
+    color: var(--ink-soft);
+    font-size: 0.84rem;
+  }
+  .col-stack {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .col-case {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  .muted {
+    color: var(--ink-soft);
+  }
+  @media (max-width: 640px) {
+    .col-context {
+      display: none;
+    }
+    .systems-table th:nth-child(3) {
+      display: none;
+    }
+  }
+</style>

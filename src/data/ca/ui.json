@@ -3,12 +3,14 @@
     "label": "Navegació principal",
     "about": "sobre mi",
     "experience": "experiència",
+    "systems": "sistemes",
     "speaking": "xerrades",
     "education": "educació"
   },
   "sections": {
     "about": "Sobre mi",
     "experience": "Experiència",
+    "systems": "Sistemes i casos d'estudi",
     "speaking": "Xerrades i comunitat",
     "education": "Educació i certificacions"
   },
@@ -42,5 +44,29 @@
     "heading": "Aquesta pàgina no existeix.",
     "text": "Pot ser que l'enllaç estigui trencat o que la pàgina s'hagi mogut.",
     "home": "Vés al portfolio en català"
+  },
+  "systems": {
+    "caseStudiesTitle": "Casos d'estudi d'arquitectura",
+    "readCase": "llegir cas",
+    "selectedTitle": "Sistemes seleccionats",
+    "selectedSubtitle": "Sistemes i plataformes en producció: arquitectures privades llistades sense codi intern.",
+    "table": {
+      "year": "Any",
+      "system": "Sistema",
+      "context": "Context",
+      "stack": "Stack",
+      "caseStudy": "Cas",
+      "read": "llegir",
+      "none": "—"
+    },
+    "back": "Torna al portfolio",
+    "headings": {
+      "context": "Context",
+      "constraints": "Restriccions",
+      "decisions": "Decisions",
+      "outcome": "Resultat",
+      "related": "Enllaços",
+      "moreCases": "Altres casos d'estudi"
+    }
   }
 }

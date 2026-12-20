@@ -1,0 +1,210 @@
+{
+  "cases": [
+    {
+      "slug": "unity-catalog-data-mesh",
+      "year": "2023–2026",
+      "contextLabel": "Schwarz Digits Spain · Phar Data Platform",
+      "title": "Data Mesh amb Unity Catalog",
+      "summary": "Evolució d'un model centralitzat de govern a Databricks cap a lakehouses per departament aprovisionats amb Terraform.",
+      "tech": ["Azure", "Databricks", "Unity Catalog", "Terraform", "Airflow", "Kubernetes"],
+      "diagram": "unity-catalog-mesh",
+      "diagramAlt": "Diagrama d'arquitectura que mostra mòduls de Terraform aprovisionant catàlegs aïllats d'Unity Catalog i emmagatzematge lakehouse per departament sota una base comuna de govern.",
+      "diagramCaption": "Mòduls estandarditzats de Terraform aprovisionen un catàleg aïllat d'Unity Catalog, emmagatzematge i polítiques d'accés per departament sota una base comuna de govern.",
+      "diagramLabels": {
+        "iac": "Mòduls de Terraform",
+        "iacSub": "Plantilles estandarditzades · CI/CD",
+        "gov": "Base comuna de govern",
+        "govSub": "Metastore Unity Catalog · Auth · Auditoria",
+        "deptA": "Departament A",
+        "deptB": "Departament B",
+        "deptC": "Departament N",
+        "catalog": "Catàleg aïllat + lakehouse",
+        "autonomy": "Pipelines i propietat autònoms"
+      },
+      "context": [
+        "A mesura que creixia la Phar Data Platform a Schwarz Digits Spain, diversos departaments necessitaven el seu propi espai de lakehouse per construir i operar càrregues analítiques sense dependre d'un coll d'ampolla central.",
+        "El punt de partida combinava emmagatzematge, autenticació i regles de govern fragmentades. Escalar aquell model centralitzat a mà implicava configuracions a mida i revisió manual per a cada nou departament."
+      ],
+      "constraints": [
+        "Cada departament necessitava el seu propi catàleg aïllat a Unity Catalog i el seu límit d'emmagatzematge sense filtrar accessos entre dominis.",
+        "Les polítiques de govern, seguretat i auditoria havien de mantenir-se consistents a tota l'empresa en lloc de divergir per equip.",
+        "L'alta de nous departaments havia de ser repetible i automatitzada perquè un equip reduït de plataforma pogués donar suport a equips autònoms."
+      ],
+      "decisions": [
+        {
+          "title": "Un catàleg d'Unity Catalog per departament",
+          "detail": "Es va alinear la propietat organitzativa directament amb els límits de catàleg sota un metastore unificat, en lloc de barrejar esquemes de diversos departaments en un sol catàleg. Això va donar autonomia real a cada equip mantenint el descobriment entre dominis mitjançant permisos explícits."
+        },
+        {
+          "title": "Terraform com a única interfície d'aprovisionament",
+          "detail": "Es van codificar contenidors d'emmagatzematge, ubicacions externes, catàlegs, grups i permisos base en mòduls reutilitzables de Terraform. En comptes d'scripts puntuals o canvis manuals a la interfície, cada lakehouse departamental es declara, es revisa i es desplega pel mateix flux."
+        },
+        {
+          "title": "Estàndards per defecte abans que excepcions a mida",
+          "detail": "Les convencions de seguretat, nomenclatura i cicle de vida van quedar fixades dins dels mòduls. Els equips van guanyar velocitat d'autoservei dins del seu catàleg mentre plataforma va conservar un únic lloc on evolucionar controls de compliment i disponibilitat."
+        }
+      ],
+      "outcome": [
+        "Es va transformar la plataforma des d'un model centralitzat cap a un enfocament data mesh on cada departament disposa del seu propi lakehouse governat i treballa de manera independent.",
+        "Es van unificar emmagatzematge, autenticació i govern en un procés automatitzat amb Terraform, l'arquitectura que vaig presentar al Databricks Data + AI Summit 2026."
+      ],
+      "links": [
+        {
+          "label": "Veure la xerrada de DAIS 2026",
+          "url": "https://youtu.be/Kgf6ewpHxKs"
+        }
+      ]
+    },
+    {
+      "slug": "ai-agent-platform",
+      "year": "2026",
+      "contextLabel": "Patró enterprise sanititzat",
+      "title": "Plataforma Unificada d'Agents d'IA",
+      "summary": "Un gateway d'enrutament d'experts que permet a un únic assistent actuar com a múltiples experts predefinits sobre dades i documentació en viu.",
+      "tech": ["Python", "FastAPI", "LangChain", "Langfuse", "MCP", "Kubernetes"],
+      "diagram": "ai-agent-platform",
+      "diagramAlt": "Diagrama d'arquitectura que mostra clients de Slack, web i MCP entrant a un únic gateway d'enrutament que despatxa cap a comportaments d'experts predefinits sobre dades i documentació en viu, amb una capa d'avaluació i observabilitat.",
+      "diagramCaption": "Un únic gateway d'entrada enruta cada consulta cap a comportaments d'experts predefinits connectats a dades i documentació en viu, amb traçabilitat i avaluacions en cada recorregut.",
+      "diagramLabels": {
+        "channels": "Clients",
+        "channelsSub": "Slack · Web · MCP",
+        "gateway": "Gateway d'enrutament",
+        "gatewaySub": "Punt únic de consulta · FastAPI",
+        "experts": "Comportaments experts predefinits",
+        "expertA": "Domini A",
+        "expertB": "Domini B",
+        "expertC": "Domini N",
+        "sources": "Dades en viu i documentació",
+        "obs": "Avaluació i observabilitat (Langfuse)"
+      },
+      "context": [
+        "En una organització amb múltiples àrees, les preguntes del dia a dia creuen dades operatives en viu i documentació interna de diferents dominis. Construir bots separats per equip fragmenta l'experiència i obliga l'usuari a endevinar on preguntar.",
+        "Aquest cas d'estudi descriu el patró d'arquitectura sanititzat —sense noms ni mètriques internes— darrere d'una plataforma interna d'agents d'IA pensada com a punt únic de consulta."
+      ],
+      "constraints": [
+        "Els usuaris necessitaven un únic punt d'entrada coherent des de Slack, web i clients MCP en lloc d'alternar entre assistents desconnectats.",
+        "Cada àrea de negoci requeria instruccions, eines i límits d'accés propis en lloc d'un únic prompt monolític.",
+        "Les respostes basades en dades reals havien de ser traçables i avaluables per detectar regressions d'enrutament o qualitat abans d'impactar l'ús diari."
+      ],
+      "decisions": [
+        {
+          "title": "Comportaments experts predefinits darrere d'un únic gateway",
+          "detail": "Els experts es van modelar com a comportaments predefinits que els agents adopten segons la consulta, coordinats per un gateway d'enrutament en FastAPI. Per a l'usuari existeix un sol assistent capaç d'actuar com tots ells; per sota, cada expert es manté acotat i fàcil d'evolucionar."
+        },
+        {
+          "title": "Entrega multicanal incloent MCP",
+          "detail": "Es va desacoblar l'orquestració central dels canals de consum perquè Slack, la interfície web i eines compatibles amb MCP comparteixin exactament el mateix enrutament, permisos i recuperació de context sense duplicar lògica."
+        },
+        {
+          "title": "Avaluació i observabilitat com a part del nucli",
+          "detail": "Es va integrar traçabilitat i avaluació des de l'inici amb Langfuse. Cada decisió d'enrutament, crida a eina i resposta queda registrada, permetent validar de manera sistemàtica nous experts o canvis de model."
+        }
+      ],
+      "outcome": [
+        "Es va consolidar un punt únic de consulta on un sol assistent pot operar amb tots els comportaments experts predefinits sobre dades i documentació en viu.",
+        "La lògica per domini va quedar modular i observable sobre Kubernetes, facilitant incorporar nous experts sense inflar un prompt monolític."
+      ],
+      "links": []
+    },
+    {
+      "slug": "multi-agent-portfolio",
+      "year": "2026",
+      "contextLabel": "Repositori públic · lszp-portfolio",
+      "title": "Arquitectura Multi-Agent del Portfolio",
+      "summary": "Disseny d'un portfolio estàtic trilingüe com un petit sistema multi-agent amb separació estricta entre dades, presentació i rols d'agents.",
+      "tech": ["Astro", "TypeScript", "Claude Code", "GitHub Actions", "Cloudflare DNS"],
+      "diagram": "multi-agent-portfolio",
+      "diagramAlt": "Diagrama d'arquitectura que mostra la skill interactiva interview actualitzant arxius JSON en EN, ES i CA, els agents frontend-dev i cicd-engineer mantenint components i workflows, i els checks de PR validant build, tipus i enllaços abans de desplegar a GitHub Pages.",
+      "diagramCaption": "La recollida interactiva de contingut passa a la sessió principal, mentre les tasques acotades de frontend i CI/CD es deleguen a agents especialitzats validats per checks automàtics de PR.",
+      "diagramLabels": {
+        "skill": "skill interview",
+        "skillSub": "Sessió principal · Conversacional",
+        "data": "src/data/{en,es,ca}/*.json",
+        "dataSub": "Font única de contingut",
+        "fe": "agent frontend-dev",
+        "feSub": "Components · Estils · SEO",
+        "ci": "agent cicd-engineer",
+        "ciSub": "Workflows · Desplegament Pages",
+        "gate": "Gate de PR: build · astro check · lychee",
+        "deploy": "GitHub Pages · leandroszikora.dev"
+      },
+      "context": [
+        "La majoria dels portfolios tècnics es programen un cop i queden desactualitzats, o es generen amb un únic prompt gegant que barreja textos, disseny i desplegament en un bloc difícil de mantenir.",
+        "Vaig construir leandroszikora.dev perquè també funcioni com un exemple públic i inspeccionable de com estructuro el desenvolupament assistit per IA: mínima complexitat en producció i límits clars dins del repositori."
+      ],
+      "constraints": [
+        "Publicar un lloc estàtic ràpid i accessible en tres idiomes (EN, ES, CA) sense frameworks de client, sense cookies i només amb fonts del sistema.",
+        "Mantenir cada text visible en arxius JSON perquè actualitzar contingut mai no requereixi editar components Astro ni duplicar plantilles per idioma.",
+        "Detectar regressions introduïdes per agents automàticament en cada pull request amb comprovació estricta de tipus i verificació real d'enllaços."
+      ],
+      "decisions": [
+        {
+          "title": "Skills per conversar, agents en segon pla per construir",
+          "detail": "Es va dividir la feina en dos agents en segon pla (frontend-dev per a components, estils i SEO; cicd-engineer per a GitHub Actions i Pages) i una skill a la sessió principal (interview). Els agents en segon pla no poden conversar amb una persona, així que l'entrevista queda interactiva i les tasques visuals o de CI/CD queden autocontingudes."
+        },
+        {
+          "title": "i18n trilingüe sense framework des d'una única taula de locales",
+          "detail": "Es van centralitzar rutes, valors og:locale i etiquetes del selector a src/i18n/locales.ts. Cada pàgina importa els JSON del seu idioma i els passa per props a layouts compartits, de manera que afegir un idioma requereix una carpeta de dades, una pàgina i una fila a la taula."
+        },
+        {
+          "title": "Checks automàtics de PR més enllà del build",
+          "detail": "Es va combinar el build d'Astro amb astro check (TypeScript estricte i Props de components) i lychee sobre dist/, remapejant enllaços propis al build acabat de generar i validant vídeos de YouTube via oEmbed per detectar xerrades caigudes."
+        }
+      ],
+      "outcome": [
+        "Un portfolio trilingüe estàtic i llest per imprimir com a CV, amb mode fosc automàtic, sitemap multilingüe i analítica sense cookies amb GoatCounter.",
+        "Un flux repetible on contingut, interfície i CI/CD evolucionen de manera independent sota convencions clares i portes automàtiques a cada PR."
+      ],
+      "links": [
+        {
+          "label": "Veure el repositori a GitHub",
+          "url": "https://github.com/leandroszikora/lszp-portfolio"
+        }
+      ]
+    }
+  ],
+  "selectedSystems": [
+    {
+      "year": "2026",
+      "system": "Plataforma interna d'agents d'IA",
+      "context": "Patró enterprise sanititzat",
+      "stack": ["Python", "FastAPI", "LangChain", "Langfuse", "MCP", "Kubernetes"],
+      "caseSlug": "ai-agent-platform"
+    },
+    {
+      "year": "2023–2026",
+      "system": "Data mesh del lakehouse Phar",
+      "context": "Schwarz Digits Spain",
+      "stack": ["Azure", "Databricks", "Unity Catalog", "Terraform"],
+      "caseSlug": "unity-catalog-data-mesh"
+    },
+    {
+      "year": "2026",
+      "system": "Portfolio multi-agent",
+      "context": "Públic (lszp-portfolio)",
+      "stack": ["Astro", "TypeScript", "Claude Code", "GitHub Actions"],
+      "caseSlug": "multi-agent-portfolio"
+    },
+    {
+      "year": "2022–2023",
+      "system": "Funcionalitats de plataforma de dades enterprise",
+      "context": "Oxigent Technologies",
+      "stack": ["Azure", "Databricks", "Scala"],
+      "caseSlug": null
+    },
+    {
+      "year": "2021–2022",
+      "system": "Pipelines d'analítica de negoci",
+      "context": "Etermax",
+      "stack": ["Airflow", "Databricks", "Redshift", "S3"],
+      "caseSlug": null
+    },
+    {
+      "year": "2019–2021",
+      "system": "Pipelines d'IoT, cens agropecuari i ràtings de TV",
+      "context": "DBLandIT",
+      "stack": ["PySpark", "AWS Glue", "MongoDB", "Cassandra", "Redis"],
+      "caseSlug": null
+    }
+  ]
+}

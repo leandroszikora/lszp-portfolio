@@ -3,12 +3,14 @@
     "label": "Main navigation",
     "about": "about",
     "experience": "experience",
+    "systems": "systems",
     "speaking": "speaking",
     "education": "education"
   },
   "sections": {
     "about": "About",
     "experience": "Experience",
+    "systems": "Systems & Case Studies",
     "speaking": "Speaking & Community",
     "education": "Education & Certifications"
   },
@@ -42,5 +44,29 @@
     "heading": "This page doesn't exist.",
     "text": "The link may be broken, or the page may have moved.",
     "home": "Go to the portfolio in English"
+  },
+  "systems": {
+    "caseStudiesTitle": "Architecture case studies",
+    "readCase": "read case study",
+    "selectedTitle": "Selected systems",
+    "selectedSubtitle": "Production systems and platforms — private architectures listed without internal code.",
+    "table": {
+      "year": "Year",
+      "system": "System",
+      "context": "Context",
+      "stack": "Stack",
+      "caseStudy": "Write-up",
+      "read": "read",
+      "none": "—"
+    },
+    "back": "Back to portfolio",
+    "headings": {
+      "context": "Context",
+      "constraints": "Constraints",
+      "decisions": "Decisions",
+      "outcome": "Outcome",
+      "related": "Related",
+      "moreCases": "Other case studies"
+    }
   }
 }

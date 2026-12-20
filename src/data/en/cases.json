@@ -1,0 +1,210 @@
+{
+  "cases": [
+    {
+      "slug": "unity-catalog-data-mesh",
+      "year": "2023–2026",
+      "contextLabel": "Schwarz Digits Spain · Phar Data Platform",
+      "title": "Unity Catalog Data Mesh",
+      "summary": "Evolving a centralized Databricks governance model into standardized, Terraform-provisioned per-department lakehouses.",
+      "tech": ["Azure", "Databricks", "Unity Catalog", "Terraform", "Airflow", "Kubernetes"],
+      "diagram": "unity-catalog-mesh",
+      "diagramAlt": "Architecture diagram showing Terraform modules provisioning isolated per-department Unity Catalog catalogs and lakehouse storage under shared governance policies.",
+      "diagramCaption": "Standardized Terraform modules provision an isolated Unity Catalog catalog, storage boundary, and access policy per department under one governance baseline.",
+      "diagramLabels": {
+        "iac": "Terraform modules",
+        "iacSub": "Standardized templates · CI/CD",
+        "gov": "Shared governance baseline",
+        "govSub": "Unity Catalog metastore · Auth · Audit",
+        "deptA": "Department A",
+        "deptB": "Department B",
+        "deptC": "Department N",
+        "catalog": "Isolated catalog + lakehouse",
+        "autonomy": "Autonomous pipelines & ownership"
+      },
+      "context": [
+        "As the Phar Data Platform grew at Schwarz Digits Spain, multiple departments needed their own lakehouse spaces to build and own analytical workloads without waiting on a central bottleneck.",
+        "The starting point combined fragmented storage, authentication, and governance rules. Scaling that centralized model by hand meant every new department required bespoke setup and manual review."
+      ],
+      "constraints": [
+        "Every department needed its own isolated Unity Catalog catalog and storage boundary without leaking access across domains.",
+        "Governance, security, and audit policies had to remain consistent across all departments rather than drifting per team.",
+        "Onboarding a new department had to be repeatable and automated so a small platform team could support independent domain teams."
+      ],
+      "decisions": [
+        {
+          "title": "One Unity Catalog catalog per department",
+          "detail": "Mapped organizational ownership directly to catalog boundaries under a unified metastore instead of mixing schemas from multiple departments inside one shared catalog. This gave teams clear autonomy while keeping cross-domain discovery possible through explicit grants."
+        },
+        {
+          "title": "Terraform as the single provisioning interface",
+          "detail": "Encoded storage containers, external locations, catalogs, groups, and permission baselines into reusable Terraform modules. Rather than running ad-hoc scripts or UI clicks, every department lakehouse is declared, reviewed, and applied through the same pipeline."
+        },
+        {
+          "title": "Standardized defaults over bespoke exceptions",
+          "detail": "Kept security, naming, and lifecycle conventions opinionated inside the modules. Teams gained self-service speed inside their catalog while platform engineers retained a single place to evolve compliance and availability controls."
+        }
+      ],
+      "outcome": [
+        "Shifted the platform from a centralized governance model to a data-mesh operating model where each department gets its own governed lakehouse and works independently.",
+        "Unified fragmented storage, authentication, and governance into an automated Terraform workflow — the architecture I presented at the Databricks Data + AI Summit 2026."
+      ],
+      "links": [
+        {
+          "label": "Watch the DAIS 2026 talk",
+          "url": "https://youtu.be/Kgf6ewpHxKs"
+        }
+      ]
+    },
+    {
+      "slug": "ai-agent-platform",
+      "year": "2026",
+      "contextLabel": "Sanitized enterprise pattern",
+      "title": "Unified AI Agent Platform",
+      "summary": "A single-entry expert-routing gateway that lets one assistant act across predefined domain experts over live data and documentation.",
+      "tech": ["Python", "FastAPI", "LangChain", "Langfuse", "MCP", "Kubernetes"],
+      "diagram": "ai-agent-platform",
+      "diagramAlt": "Architecture diagram showing Slack, web, and MCP clients entering a single expert-routing gateway that dispatches to predefined domain expert behaviors over live data and docs, with an evaluation and observability layer.",
+      "diagramCaption": "One entry-point gateway routes each request to predefined expert behaviors connected to live data and docs, with tracing and evaluations on every path.",
+      "diagramLabels": {
+        "channels": "Clients",
+        "channelsSub": "Slack · Web · MCP",
+        "gateway": "Expert-routing gateway",
+        "gatewaySub": "Single point of query · FastAPI",
+        "experts": "Predefined expert behaviors",
+        "expertA": "Domain A",
+        "expertB": "Domain B",
+        "expertC": "Domain N",
+        "sources": "Live data & documentation",
+        "obs": "Evaluation & observability (Langfuse)"
+      },
+      "context": [
+        "In a multi-department organization, people ask questions that span live operational data and internal documentation across different business areas. Building separate bots for every team fragments the experience and forces users to guess where to ask.",
+        "This case study describes the sanitized architecture pattern — without internal names or metrics — behind an internal AI agent platform designed to serve as a single point of query."
+      ],
+      "constraints": [
+        "Users needed one consistent entry point across Slack, web, and MCP clients rather than switching between disconnected assistants.",
+        "Each business domain required its own specialized instructions, tools, and data access boundaries instead of one oversized prompt.",
+        "Responses grounded in live company data had to be traceable and testable so prompt or routing regressions could be caught before affecting daily workflows."
+      ],
+      "decisions": [
+        {
+          "title": "Predefined expert behaviors behind one gateway",
+          "detail": "Modeled domain capabilities as predefined expert behaviors that agents adopt on demand, fronted by an expert-routing gateway in FastAPI. To the user it feels like a single assistant that knows every area; underneath, each expert stays scoped and maintainable."
+        },
+        {
+          "title": "Multi-channel delivery including MCP",
+          "detail": "Separated the core orchestration service from the surfaces consuming it so Slack, web interfaces, and MCP-compatible tools share the same routing, permissions, and context retrieval without duplicating agent logic."
+        },
+        {
+          "title": "First-class evaluation and observability",
+          "detail": "Built tracing and evaluation into the platform from the start using Langfuse. Every routing choice, tool call, and answer is observable, allowing systematic checks when adding new experts or updating models."
+        }
+      ],
+      "outcome": [
+        "Established a single point of query where one assistant can act across all predefined domain experts over live data and documentation.",
+        "Kept domain logic modular and observable on Kubernetes, making it straightforward to onboard new expert behaviors without bloating a monolithic prompt."
+      ],
+      "links": []
+    },
+    {
+      "slug": "multi-agent-portfolio",
+      "year": "2026",
+      "contextLabel": "Public repository · lszp-portfolio",
+      "title": "Multi-Agent Portfolio Architecture",
+      "summary": "Designing a trilingual static portfolio as a small multi-agent system with strict separation between data, presentation, and agent roles.",
+      "tech": ["Astro", "TypeScript", "Claude Code", "GitHub Actions", "Cloudflare DNS"],
+      "diagram": "multi-agent-portfolio",
+      "diagramAlt": "Architecture diagram showing the interactive interview skill updating EN, ES, and CA JSON data files, background frontend-dev and cicd-engineer agents maintaining components and workflows, and PR checks validating Astro build, type checks, and links before GitHub Pages deploy.",
+      "diagramCaption": "Interactive content gathering stays in the main session, while self-contained frontend and CI/CD tasks run through specialized agents gated by automated PR checks.",
+      "diagramLabels": {
+        "skill": "interview skill",
+        "skillSub": "Main session · Conversational",
+        "data": "src/data/{en,es,ca}/*.json",
+        "dataSub": "Single content source",
+        "fe": "frontend-dev agent",
+        "feSub": "Components · Styles · SEO",
+        "ci": "cicd-engineer agent",
+        "ciSub": "Workflows · Pages deploy",
+        "gate": "PR gate: build · astro check · lychee",
+        "deploy": "GitHub Pages · leandroszikora.dev"
+      },
+      "context": [
+        "Most developer portfolios are either hand-coded once and left stale, or generated from a single large prompt that mixes copy, layout, and deployment config into one brittle blob.",
+        "I built leandroszikora.dev to double as a public, inspectable example of how I structure AI-assisted engineering: minimal runtime complexity on the web, clear ownership boundaries in the repo."
+      ],
+      "constraints": [
+        "Ship a fast, accessible static site in three languages (EN, ES, CA) with zero client-side frameworks, no cookies, and system fonts only.",
+        "Keep every user-visible string in JSON so content updates never require touching Astro components or duplicating markup per locale.",
+        "Prevent agent regressions automatically on every pull request with strict TypeScript checks and real link verification."
+      ],
+      "decisions": [
+        {
+          "title": "Skills for conversation, background agents for build tasks",
+          "detail": "Split work into two background agents (frontend-dev for components/styles/SEO and cicd-engineer for GitHub Actions/Pages) and one main-session skill (interview). Background agents cannot converse with a human, so content gathering stays interactive while visual and workflow tasks stay self-contained."
+        },
+        {
+          "title": "Framework-free trilingual i18n from one locale table",
+          "detail": "Centralized locale paths, og:locale values, and switcher labels in src/i18n/locales.ts. Pages import their locale JSON and pass props to shared layouts, so adding a language means one data folder, one page entry, and one table row."
+        },
+        {
+          "title": "Automated PR checks beyond just building",
+          "detail": "Paired the Astro production build with astro check (strict TypeScript and component Props) and lychee over dist/ — remapping self-links to the fresh build and checking YouTube videos via oEmbed so removed talks fail CI."
+        }
+      ],
+      "outcome": [
+        "Delivered a static, print-ready trilingual portfolio with automatic dark mode, sitemap generation, and cookieless GoatCounter analytics.",
+        "Created a repeatable workflow where content, UI, and CI/CD evolve independently under clear repository conventions and automated PR gates."
+      ],
+      "links": [
+        {
+          "label": "Explore the repository on GitHub",
+          "url": "https://github.com/leandroszikora/lszp-portfolio"
+        }
+      ]
+    }
+  ],
+  "selectedSystems": [
+    {
+      "year": "2026",
+      "system": "Internal AI agent platform",
+      "context": "Sanitized enterprise pattern",
+      "stack": ["Python", "FastAPI", "LangChain", "Langfuse", "MCP", "Kubernetes"],
+      "caseSlug": "ai-agent-platform"
+    },
+    {
+      "year": "2023–2026",
+      "system": "Phar lakehouse data mesh",
+      "context": "Schwarz Digits Spain",
+      "stack": ["Azure", "Databricks", "Unity Catalog", "Terraform"],
+      "caseSlug": "unity-catalog-data-mesh"
+    },
+    {
+      "year": "2026",
+      "system": "Multi-agent portfolio site",
+      "context": "Public (lszp-portfolio)",
+      "stack": ["Astro", "TypeScript", "Claude Code", "GitHub Actions"],
+      "caseSlug": "multi-agent-portfolio"
+    },
+    {
+      "year": "2022–2023",
+      "system": "Enterprise data platform features",
+      "context": "Oxigent Technologies",
+      "stack": ["Azure", "Databricks", "Scala"],
+      "caseSlug": null
+    },
+    {
+      "year": "2021–2022",
+      "system": "Business analytics pipelines",
+      "context": "Etermax",
+      "stack": ["Airflow", "Databricks", "Redshift", "S3"],
+      "caseSlug": null
+    },
+    {
+      "year": "2019–2021",
+      "system": "IoT, agriculture census & TV rating pipelines",
+      "context": "DBLandIT",
+      "stack": ["PySpark", "AWS Glue", "MongoDB", "Cassandra", "Redis"],
+      "caseSlug": null
+    }
+  ]
+}

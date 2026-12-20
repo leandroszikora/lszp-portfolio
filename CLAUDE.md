@@ -9,7 +9,7 @@ the three languages Leandro speaks.
 
 - **Content lives in `src/data/{en,es,ca}/*.json`** — the only files to edit for
   content updates. One folder per locale, same schemas: `profile`,
-  `experience`, `education`, `certifications`, `speaking`, plus `ui.json`
+  `experience`, `cases`, `education`, `certifications`, `speaking`, plus `ui.json`
   holding every interface string (nav labels, section titles, "watch",
   "upcoming", CTA…). Components never hardcode user-visible strings and never
   import JSON directly — they receive `data`/`ui` via props from the pages.
@@ -19,8 +19,8 @@ the three languages Leandro speaks.
   `label`/`title` live there, not in `ui.json`, because a language name is
   always written in its own language and is therefore identical on every page.
 - **Pages**: one per locale (`src/pages/index.astro`, `es/index.astro`,
-  `ca/index.astro`). Each only imports its locale's JSON and renders
-  `Portfolio.astro`, which holds the shared composition; `Base.astro` takes a
+  `ca/index.astro`, plus `cases/[slug].astro` per locale). Each only imports its locale's JSON and renders
+  `Portfolio.astro` or `CaseStudy.astro`, which hold the shared composition; `Base.astro` takes a
   `locale` prop driving `<html lang>`, `og:locale` (+ alternates), per-page
   canonical and crossed hreflang alternates (x-default → EN). Adding a locale
   = a `src/data/<code>/` folder, a page file, and one row in `locales.ts`.

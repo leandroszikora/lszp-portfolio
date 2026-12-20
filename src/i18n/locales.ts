@@ -42,11 +42,17 @@ export const asset = (path: string): string =>
 export const localeHref = (locale: Locale): string =>
   `${base}${LOCALES[locale].path}`;
 
-/** Absolute URL for a locale — canonical, hreflang, Open Graph. */
+/** Site-relative href for a page under a locale (e.g. "cases/my-slug/"). */
+export const localePageHref = (locale: Locale, subpath = ""): string =>
+  `${localeHref(locale)}${subpath.replace(/^\//, "")}`;
+
+/** Absolute URL for a locale page — canonical, hreflang, Open Graph. */
 export const localeAbsUrl = (
   locale: Locale,
-  site: URL | string | undefined
-): string => `${site?.toString().replace(/\/$/, "") ?? ""}${localeHref(locale)}`;
+  site: URL | string | undefined,
+  subpath = ""
+): string =>
+  `${site?.toString().replace(/\/$/, "") ?? ""}${localePageHref(locale, subpath)}`;
 
 /** Absolute URL for a `public/` asset — Open Graph image, etc. */
 export const absAsset = (path: string, site: URL | string | undefined): string =>
@@ -61,10 +67,10 @@ export interface LocaleLink {
 }
 
 /** One entry per locale, in declaration order, for the nav switcher. */
-export const localeLinks = (current: Locale): LocaleLink[] =>
+export const localeLinks = (current: Locale, subpath = ""): LocaleLink[] =>
   LOCALE_CODES.map((code) => ({
     code,
-    href: localeHref(code),
+    href: localePageHref(code, subpath),
     label: LOCALES[code].label,
     title: LOCALES[code].title,
     current: code === current,

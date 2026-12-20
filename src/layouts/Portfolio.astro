@@ -7,6 +7,10 @@ import Nav from "../components/Nav.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
 import Experience from "../components/Experience.astro";
+import Systems, {
+  type CaseSummary,
+  type SelectedSystem,
+} from "../components/Systems.astro";
 import Speaking from "../components/Speaking.astro";
 import Education from "../components/Education.astro";
 import Footer from "../components/Footer.astro";
@@ -69,12 +73,14 @@ interface Ui {
     label: string;
     about: string;
     experience: string;
+    systems: string;
     speaking: string;
     education: string;
   };
   sections: {
     about: string;
     experience: string;
+    systems: string;
     speaking: string;
     education: string;
   };
@@ -103,12 +109,29 @@ interface Ui {
   analyticsNote: string;
   themeToggle: string;
   langSwitch: { label: string };
+  systems: {
+    caseStudiesTitle: string;
+    readCase: string;
+    selectedTitle: string;
+    selectedSubtitle: string;
+    table: {
+      year: string;
+      system: string;
+      context: string;
+      stack: string;
+      caseStudy: string;
+      read: string;
+      none: string;
+    };
+  };
 }
 
 export interface Props {
   locale: Locale;
   profile: Profile;
   experience: Job[];
+  cases: CaseSummary[];
+  selectedSystems: SelectedSystem[];
   speaking: Talk[];
   education: EducationEntry;
   certifications: Cert[];
@@ -119,6 +142,8 @@ const {
   locale,
   profile,
   experience,
+  cases,
+  selectedSystems,
   speaking,
   education,
   certifications,
@@ -141,6 +166,12 @@ const langLinks = localeLinks(locale);
     <main id="main">
       <About profile={profile} title={ui.sections.about} />
       <Experience experience={experience} ui={ui} />
+      <Systems
+        locale={locale}
+        cases={cases}
+        selectedSystems={selectedSystems}
+        ui={ui}
+      />
       <Speaking
         speaking={speaking}
         speakerBio={profile.speakerBio}
