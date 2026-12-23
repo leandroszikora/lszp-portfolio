@@ -5,8 +5,8 @@
     --ink: #1D1C1A;
     --ink-soft: #57544E;
     --line: #E5E2DB;
-    --accent: #2547C9;
-    --accent-soft: #EDF0FB;
+    --accent: #C8102E;
+    --accent-soft: #FAEDEC;
     --chip-bg: #F1EFE9;
     --display: "Avenir Next", "Avenir", "Futura", "Trebuchet MS", "Segoe UI", sans-serif;
     --serif: "Charter", "Bitstream Charter", "Iowan Old Style", Georgia, serif;
@@ -19,18 +19,18 @@
       --ink: #EDEBE6;
       --ink-soft: #A5A199;
       --line: #2C2A26;
-      --accent: #7D96F0;
-      --accent-soft: #1E2440;
+      --accent: #FF5A52;
+      --accent-soft: #2E1816;
       --chip-bg: #232120;
     }
   }
   :root[data-theme="dark"] {
     --paper: #161513; --ink: #EDEBE6; --ink-soft: #A5A199; --line: #2C2A26;
-    --accent: #7D96F0; --accent-soft: #1E2440; --chip-bg: #232120;
+    --accent: #FF5A52; --accent-soft: #2E1816; --chip-bg: #232120;
   }
   :root[data-theme="light"] {
     --paper: #FBFAF8; --ink: #1D1C1A; --ink-soft: #57544E; --line: #E5E2DB;
-    --accent: #2547C9; --accent-soft: #EDF0FB; --chip-bg: #F1EFE9;
+    --accent: #C8102E; --accent-soft: #FAEDEC; --chip-bg: #F1EFE9;
   }
 
   html { scroll-behavior: smooth; }
@@ -56,7 +56,13 @@
   }
   nav a { color: var(--ink-soft); text-transform: lowercase; }
   nav a:hover { color: var(--accent); }
-  nav .brand { color: var(--ink); font-weight: 600; margin-right: auto; }
+  nav .brand { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--ink); font-weight: 600; margin-right: auto; }
+  nav .mark { display: block; }
+  nav .mark-dark { display: none; }
+  @media (prefers-color-scheme: dark) { nav .mark-light { display: none; } nav .mark-dark { display: block; } }
+  :root[data-theme="light"] nav .mark-light { display: block; } :root[data-theme="light"] nav .mark-dark { display: none; }
+  :root[data-theme="dark"] nav .mark-light { display: none; } :root[data-theme="dark"] nav .mark-dark { display: block; }
+  h1 .stop { color: var(--accent); }
 
   /* ---- Hero ---- */
   header.hero { padding: 5.5rem 0 4.5rem; }
@@ -158,7 +164,7 @@
 
 <div class="wrap">
   <nav aria-label="Main">
-    <span class="brand">leandro szikora</span>
+    <span class="brand"><img class="mark mark-light" src="../public/brand/ls-mark.svg" width="22" height="22" alt=""><img class="mark mark-dark" src="../public/brand/ls-mark-dark.svg" width="22" height="22" alt="">leandro szikora</span>
     <a href="#about">about</a>
     <a href="#experience">experience</a>
     <a href="#speaking">speaking</a>
@@ -169,7 +175,7 @@
     <div class="hero-row">
       <div class="hero-text">
         <p class="kicker">Staff ML Engineer · Barcelona</p>
-        <h1>Data platforms, end to end.</h1>
+        <h1>Data platforms, end to end<span class="stop">.</span></h1>
         <p class="tagline">
           Seven years across the whole data stack — from IoT pipelines and NoSQL systems in
           Buenos Aires to <em>enterprise lakehouses and data governance</em> in Barcelona.

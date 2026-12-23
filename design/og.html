@@ -18,10 +18,12 @@
   .rule-bot { position: absolute; bottom: 70px; left: 90px; right: 90px; height: 1px; background: #E5E2DB; }
   .text { flex: 1; }
   .kicker {
-    font-family: ui-monospace, Menlo, monospace; font-size: 22px; color: #2547C9;
+    font-family: ui-monospace, Menlo, monospace; font-size: 22px; color: #C8102E;
     letter-spacing: 2px; margin-bottom: 28px;
   }
   h1 { font-size: 84px; font-weight: 600; letter-spacing: -2.5px; line-height: 1.02; margin-bottom: 30px; }
+  img.mark { display: block; width: 56px; height: 56px; margin-bottom: 30px; }
+  h1 .stop { color: #C8102E; }
   .name {
     font-family: ui-monospace, Menlo, monospace; font-size: 26px; color: #57544E;
   }
@@ -35,8 +37,9 @@
 <body>
   <div class="rule-top"></div>
   <div class="text">
+    <img class="mark" src="../public/brand/ls-mark.svg" alt="">
     <div class="kicker">STAFF ML ENGINEER · BARCELONA</div>
-    <h1>Data platforms,<br>end to end.</h1>
+    <h1>Data platforms,<br>end to end<span class="stop">.</span></h1>
     <div class="name"><b>leandro szikora panaia</b> · leandroszikora.dev</div>
   </div>
   <img class="portrait" src="../public/photo.jpg" alt="">
