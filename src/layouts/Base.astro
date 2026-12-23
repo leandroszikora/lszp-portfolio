@@ -28,6 +28,10 @@ export interface Props {
   /** Locale-relative page path (e.g. "cases/unity-catalog-data-mesh/"). */
   path?: string;
   ogType?: "website" | "article";
+  /** Public-relative path of the social card (default: the home card). */
+  ogImage?: string;
+  /** Alt text for the social card (default: name and role). */
+  ogImageAlt?: string;
   /** A page with no URL of its own (the 404): kept out of search results,
       and it claims no canonical, language alternates or Person entity,
       since it is served at whatever broken URL was requested. */
@@ -41,6 +45,7 @@ const {
   siteName,
   path = "",
   ogType = "website",
+  ogImage: ogImagePath = "og-image.png",
   noindex = false,
 } = Astro.props;
 const {
@@ -59,8 +64,9 @@ const alternates = LOCALE_CODES.map((code) => ({
   ogLocale: LOCALES[code].ogLocale,
 }));
 
-const ogImage = absAsset("og-image.png", site);
-const ogImageAlt = `${profile.name} — ${profile.role}`;
+const ogImage = absAsset(ogImagePath, site);
+const ogImageAlt =
+  Astro.props.ogImageAlt ?? `${profile.name} — ${profile.role}`;
 const ogLocale = LOCALES[locale].ogLocale;
 
 const personSchema = {
@@ -69,7 +75,7 @@ const personSchema = {
   name: profile.name,
   jobTitle: profile.role,
   url: canonical,
-  image: ogImage,
+  image: absAsset("og-image.png", site),
   email: `mailto:${profile.email}`,
   sameAs: [profile.linkedin, profile.github],
   // The site itself is published in these languages.
