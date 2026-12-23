@@ -6,7 +6,14 @@
       "contextLabel": "Schwarz Digits Spain · Phar Data Platform",
       "title": "Data Mesh con Unity Catalog",
       "summary": "Evolución de un modelo centralizado de gobierno en Databricks hacia lakehouses por departamento aprovisionados con Terraform.",
-      "tech": ["Azure", "Databricks", "Unity Catalog", "Terraform", "Airflow", "Kubernetes"],
+      "tech": [
+        "Azure",
+        "Databricks",
+        "Unity Catalog",
+        "Terraform",
+        "Airflow",
+        "Kubernetes"
+      ],
       "diagram": "unity-catalog-mesh",
       "diagramAlt": "Diagrama de arquitectura que muestra módulos de Terraform aprovisionando catálogos aislados de Unity Catalog y almacenamiento lakehouse por departamento bajo una base común de gobierno.",
       "diagramCaption": "Módulos estandarizados de Terraform aprovisionan un catálogo aislado de Unity Catalog, almacenamiento y políticas de acceso por departamento bajo una base común de gobierno.",
@@ -52,8 +59,13 @@
         {
           "label": "Ver la charla de DAIS 2026",
           "url": "https://youtu.be/Kgf6ewpHxKs"
+        },
+        {
+          "label": "Repositorio complementario: unity-catalog-playground en GitHub",
+          "url": "https://github.com/leandroszikora/unity-catalog-playground"
         }
-      ]
+      ],
+      "kind": "work"
     },
     {
       "slug": "ai-agent-platform",
@@ -61,7 +73,14 @@
       "contextLabel": "Patrón enterprise sanitizado",
       "title": "Plataforma Unificada de Agentes de IA",
       "summary": "Un gateway de enrutamiento de expertos que permite a un único asistente actuar como múltiples expertos predefinidos sobre datos y documentación en vivo.",
-      "tech": ["Python", "FastAPI", "LangChain", "Langfuse", "MCP", "Kubernetes"],
+      "tech": [
+        "Python",
+        "FastAPI",
+        "LangChain",
+        "Langfuse",
+        "MCP",
+        "Kubernetes"
+      ],
       "diagram": "ai-agent-platform",
       "diagramAlt": "Diagrama de arquitectura que muestra clientes de Slack, web y MCP entrando a un único gateway de enrutamiento que despacha hacia comportamientos de expertos predefinidos sobre datos y documentación en vivo, con una capa de evaluación y observabilidad.",
       "diagramCaption": "Un único gateway de entrada enruta cada consulta hacia comportamientos de expertos predefinidos conectados a datos y documentación en vivo, con trazabilidad y evaluaciones en cada recorrido.",
@@ -104,7 +123,8 @@
         "Se consolidó un punto único de consulta donde un solo asistente puede operar con todos los comportamientos expertos predefinidos sobre datos y documentación en vivo.",
         "La lógica por dominio quedó modular y observable sobre Kubernetes, facilitando incorporar nuevos expertos sin inflar un prompt monolítico."
       ],
-      "links": []
+      "links": [],
+      "kind": "work"
     },
     {
       "slug": "multi-agent-portfolio",
@@ -112,7 +132,13 @@
       "contextLabel": "Repositorio público · lszp-portfolio",
       "title": "Arquitectura Multi-Agente del Portfolio",
       "summary": "Diseño de un portfolio estático trilingüe como un pequeño sistema multi-agente con separación estricta entre datos, presentación y roles de agentes.",
-      "tech": ["Astro", "TypeScript", "Claude Code", "GitHub Actions", "Cloudflare DNS"],
+      "tech": [
+        "Astro",
+        "TypeScript",
+        "Claude Code",
+        "GitHub Actions",
+        "Cloudflare DNS"
+      ],
       "diagram": "multi-agent-portfolio",
       "diagramAlt": "Diagrama de arquitectura que muestra la skill interactiva interview actualizando archivos JSON en EN, ES y CA, los agentes frontend-dev y cicd-engineer manteniendo componentes y workflows, y los checks de PR validando build, tipos y enlaces antes de desplegar en GitHub Pages.",
       "diagramCaption": "La recolección interactiva de contenido ocurre en la sesión principal, mientras las tareas acotadas de frontend y CI/CD se delegan a agentes especializados validados por checks automáticos de PR.",
@@ -160,6 +186,267 @@
           "label": "Ver el repositorio en GitHub",
           "url": "https://github.com/leandroszikora/lszp-portfolio"
         }
+      ],
+      "kind": "project"
+    },
+    {
+      "slug": "databricks-serving-dotnet",
+      "kind": "project",
+      "year": "2026",
+      "contextLabel": "Repositorio público · sql-warehouse-dbx-dotnet-connection",
+      "title": ".NET Serving Benchmark: SQL Warehouse vs Lakebase",
+      "summary": "Dos backends ASP.NET Core que exponen la misma API REST sobre los mismos datos de Databricks, para medir qué cuesta de verdad cada opción de serving en latencia y esfuerzo de desarrollo.",
+      "tech": [
+        "C#",
+        "ASP.NET Core",
+        "Databricks",
+        "Lakebase",
+        "Dapper",
+        "EF Core"
+      ],
+      "diagram": "dotnet-serving",
+      "diagramAlt": "Diagrama de arquitectura de un cliente que llama a dos APIs ASP.NET Core con los mismos endpoints: una lee de un SQL Warehouse de Databricks con Dapper y ODBC, la otra de una copia sincronizada en Lakebase Postgres con EF Core y Npgsql.",
+      "diagramCaption": "Un contrato, dos caminos a los datos: el benchmark solo cambia cómo la API llega a Databricks, así que las diferencias de latencia vienen de la opción de serving.",
+      "diagramLabels": {
+        "client": "Cliente",
+        "clientSub": "GET /customers · igual en ambas",
+        "wApi": "WarehouseApi",
+        "wApiSub": "Dapper · ODBC · conexiones en pool",
+        "lApi": "LakebaseApi",
+        "lApiSub": "EF Core · Npgsql",
+        "wh": "SQL Warehouse",
+        "whSub": "Delta en vivo, sin copia · ~0,5 s mediana",
+        "lb": "Lakebase Postgres",
+        "lbSub": "Copia sincronizada · ~140 ms mediana",
+        "foot": "Librería compartida: modelo de cliente y filtros · cabeceras de tiempo en cada respuesta"
+      },
+      "context": [
+        "Los datos de Databricks se pueden servir a una aplicación de más de una manera, y la elección suele discutirse con documentación en lugar de números. Quería una respuesta lado a lado para un backend .NET.",
+        "Así que armé dos APIs ASP.NET Core con un contrato idéntico (GET /customers con filtros, GET /customers/{id}) sobre la misma tabla de ejemplo, una sobre un SQL Warehouse y otra sobre Lakebase Postgres."
+      ],
+      "constraints": [
+        "Ambos backends debían devolver resultados idénticos para pedidos idénticos, para que la comparación midiera el camino a los datos y nada más.",
+        "Los filtros no podían convertirse en un vector de inyección SQL: el texto del pedido solo puede llegar a la consulta como valor de parámetro, nunca como identificador.",
+        "Los números tenían que ser honestos con sus límites: Databricks Free Edition, un warehouse serverless 2X-Small y una tabla de 300 filas miden pisos de latencia, no capacidad."
+      ],
+      "decisions": [
+        {
+          "title": "Los filtros se mapean a una lista fija de columnas",
+          "detail": "Los filtros soportados (género, país, ciudad, estado, continente, nombre y apellido) se traducen a un conjunto fijo de columnas. Los valores se enlazan como parámetros: placeholders posicionales en Dapper, traducción LINQ en EF Core."
+        },
+        {
+          "title": "Pool de conexiones para el camino ODBC",
+          "detail": "System.Data.Odbc no trae pooling de ADO.NET, así que WarehouseApi mantiene su propio pool en proceso de conexiones ODBC abiertas. La latencia mediana extremo a extremo bajó de unos 1,7 s a unos 0,5 s."
+        },
+        {
+          "title": "Cabeceras de tiempo en cada respuesta",
+          "detail": "Cada respuesta exitosa informa milisegundos de apertura de conexión, consulta y total, así que el benchmark lee los números del propio motor en lugar de inferirlos desde afuera."
+        }
+      ],
+      "outcome": [
+        "En este setup, Lakebase respondió en unos 140 ms contra unos 0,5 s del SQL Warehouse con pool (unos 1,7 s sin pool). Además no necesita driver nativo, solo paquetes NuGet.",
+        "El warehouse conserva la garantía de leer Delta en vivo sin copia, mientras que Lakebase sirve una copia sincronizada con su retraso. El documento deja registrado el trade-off y las condiciones de prueba para que los números no se citen fuera de contexto."
+      ],
+      "links": [
+        {
+          "label": "Explorar el repositorio en GitHub",
+          "url": "https://github.com/leandroszikora/sql-warehouse-dbx-dotnet-connection"
+        },
+        {
+          "label": "Leer el análisis del benchmark",
+          "url": "https://github.com/leandroszikora/sql-warehouse-dbx-dotnet-connection/blob/main/docs/benchmark-sql-warehouse-vs-lakebase.md"
+        }
+      ]
+    },
+    {
+      "slug": "airflow-databricks-medallion",
+      "kind": "project",
+      "year": "2026",
+      "contextLabel": "Repositorio público · airflow-dbx-playground",
+      "title": "Plantilla Airflow + Databricks Asset Bundles",
+      "summary": "Una plantilla mínima donde Apache Airflow local orquesta un pipeline bronze, silver y gold en Databricks, con los jobs empaquetados y desplegados como Asset Bundles.",
+      "tech": [
+        "Airflow",
+        "Databricks",
+        "Asset Bundles",
+        "Docker Compose",
+        "uv"
+      ],
+      "diagram": "airflow-medallion",
+      "diagramAlt": "Diagrama de arquitectura de un DAG de Airflow con tareas bronze, silver y gold, cada una dispara por nombre un job serverless de Databricks; cada job escribe su tabla medallion, y Databricks Asset Bundles despliega los tres jobs.",
+      "diagramCaption": "Airflow es dueño del flujo y delega todo el cómputo a Databricks; el bundle hace los jobs reproducibles para que Airflow los encuentre por nombre.",
+      "diagramLabels": {
+        "airflow": "Airflow · medallion_databricks_dag",
+        "t1": "bronze",
+        "t2": "silver",
+        "t3": "gold",
+        "jobSub": "job serverless",
+        "tbl1": "<catalog>.bronze.trips",
+        "tbl2": "<catalog>.silver.trips",
+        "tbl3": "<catalog>.gold.trip_metrics",
+        "trig": "dispara el job por nombre (DatabricksRunNowOperator)",
+        "dab": "Databricks Asset Bundle despliega los tres jobs"
+      },
+      "context": [
+        "Orquestar Databricks desde Airflow es un patrón común, pero rara vez hay un punto de partida chico y ejecutable que mantenga bien separados los dos lados.",
+        "Armé uno como plantilla reutilizable: un pipeline medallion sobre el dataset samples.nyctaxi donde Airflow solo agenda y secuencia, y Databricks hace todo el trabajo."
+      ],
+      "constraints": [
+        "El mismo DAG tenía que correr en Airflow 3.x y 2.10.x, porque los equipos están en puntos distintos de la migración.",
+        "Airflow tenía que disparar los jobs de Databricks por nombre, así que los nombres desplegados no podían llevar el prefijo de desarrollo por usuario que se agrega por defecto.",
+        "La instalación tenía que ser reproducible solo con herramientas locales: Docker Compose, el CLI de Databricks, uv y make."
+      ],
+      "decisions": [
+        {
+          "title": "Asset Bundles para el lado Databricks",
+          "detail": "Los tres jobs serverless y sus notebooks viven en un solo bundle. Configurar presets.name_prefix como cadena vacía mantiene los nombres exactos bronze_job, silver_job y gold_job."
+        },
+        {
+          "title": "Un Dockerfile y dos compose files para Airflow",
+          "detail": "Un Dockerfile parametrizado y compose files separados con volúmenes de metadata separados corren Airflow 3.x o 2.10.x, con solo el provider de Databricks instalado. Ambos usan el puerto 8080, así que se corre uno a la vez."
+        },
+        {
+          "title": "Un Makefile como única puerta de entrada",
+          "detail": "setup, validate, deploy, run y los comandos de Airflow están envueltos en targets de make, así que el runbook es una secuencia corta y no una página de flags."
+        }
+      ],
+      "outcome": [
+        "El resultado es una plantilla que despliega los jobs, corre bronze, silver y gold en orden y termina en una tabla gold.trip_metrics, en cualquiera de las dos versiones de Airflow soportadas.",
+        "El repositorio también incluye un pequeño sistema multiagente (dos agentes y tres skills) usado para desarrollar la propia plantilla."
+      ],
+      "links": [
+        {
+          "label": "Explorar el repositorio en GitHub",
+          "url": "https://github.com/leandroszikora/airflow-dbx-playground"
+        }
+      ]
+    },
+    {
+      "slug": "obsidian-agents-backend",
+      "kind": "project",
+      "year": "2026",
+      "contextLabel": "Repositorio público · obsidian-agents",
+      "title": "Obsidian como backend para agentes de IA",
+      "summary": "Formalizando una vault de Obsidian como gestor de proyectos local-first para una persona y memoria compartida y persistente para varios agentes de IA.",
+      "tech": [
+        "Obsidian",
+        "Markdown",
+        "Python",
+        "Agent skills",
+        "Claude",
+        "Antigravity"
+      ],
+      "diagram": "obsidian-vault",
+      "diagramAlt": "Diagrama de arquitectura de una persona y varios agentes de IA que trabajan sobre una misma vault de Obsidian en Markdown plano, con un archivo NOW.md de arranque para agentes y un archivo local ignorado por git que enlaza un repositorio de código con la vault.",
+      "diagramCaption": "La vault es la única fuente de estado: las personas la leen con Obsidian Bases, los agentes leen archivos planos, y una nota de arranque pasa contexto entre sesiones.",
+      "diagramLabels": {
+        "you": "Vos",
+        "youSub": "Obsidian · Bases",
+        "agents": "Agentes de IA",
+        "agentsSub": "Antigravity · Claude · Codex",
+        "vault": "Vault de Obsidian · Markdown plano",
+        "f1": "01-Work · items y carpetas de cambio",
+        "f2": "02-Knowledge · verdad actual",
+        "f3": "03-Decisions · el porqué inmutable",
+        "now": "NOW.md · arranque de ~150 líneas",
+        "repo": "Repositorio de código",
+        "repoSub": ".obsidian-agents.local.json (ignorado por git)"
+      },
+      "context": [
+        "Los equipos tienen gestión de proyectos compartida con herramientas como Linear o Jira. Una persona que construye sus propios proyectos con varias cuentas y agentes de IA no tiene un equivalente local, privado y persistente.",
+        "obsidian-agents define a Obsidian como ese backend, con dos consumidores de primera clase: la persona, que necesita tableros, y los agentes, que necesitan contexto duradero."
+      ],
+      "constraints": [
+        "Tenía que funcionar en cualquier runtime de agentes, así que el estado es Markdown plano en disco y las funciones de Obsidian son una mejora opcional.",
+        "Una sesión nueva tenía que arrancar con contexto útil sin gastar muchos tokens releyendo toda una vault.",
+        "Las rutas locales privadas y el historial de un repositorio de código tenían que quedar separados de la vault."
+      ],
+      "decisions": [
+        {
+          "title": "Una unidad de trabajo que escala cuando hace falta",
+          "detail": "Cada trabajo empieza como una sola nota y solo se vuelve una carpeta de cambio (proposal, design, spec, tasks), inspirada en OpenSpec, cuando se complica. Work.base consulta ambas formas juntas."
+        },
+        {
+          "title": "Separar la verdad actual de las razones detrás",
+          "detail": "Conceptos y specs viven en 02-Knowledge como el estado actual del sistema; 03-Decisions guarda registros inmutables del porqué, que se reemplazan en lugar de editarse."
+        },
+        {
+          "title": "Un archivo de arranque acotado y un enlace ignorado por git",
+          "detail": "NOW.md se mantiene en unas 150 líneas como contexto de arranque en frío y traspaso entre sesiones. Un archivo local ignorado por git enlaza un repositorio de código con su vault sin filtrar rutas privadas."
+        }
+      ],
+      "outcome": [
+        "El repositorio incluye un scaffolder interactivo en dos etapas, skills para consultar y mantener la vault, tres subagentes y una plantilla de vault genérica, todo descubrible por Antigravity y Claude.",
+        "La fase 1 (repositorio público y propósito) está completa y la fase 2 (una plantilla mínima y una vault de dogfooding) está en curso. El propio repositorio se gestiona con una vault local."
+      ],
+      "links": [
+        {
+          "label": "Explorar el repositorio en GitHub",
+          "url": "https://github.com/leandroszikora/obsidian-agents"
+        }
+      ]
+    },
+    {
+      "slug": "cat-shelter-management",
+      "kind": "project",
+      "year": "2026",
+      "contextLabel": "Repositorio público · cat-shelter-management · En progreso (versión 0)",
+      "title": "Cat Shelter Management (en progreso)",
+      "summary": "Una aplicación web para gestionar un refugio de gatos, empezando por un calendario de turnos de voluntarios con acceso por roles. La versión 0 está en construcción.",
+      "tech": [
+        "FastAPI",
+        "PostgreSQL",
+        "React",
+        "TypeScript",
+        "Docker Compose"
+      ],
+      "diagram": "cat-shelter",
+      "diagramAlt": "Diagrama de arquitectura de un frontend React y TypeScript que llama a un backend FastAPI que guarda datos en PostgreSQL, todo levantado localmente con Docker Compose, con Google Cloud como destino de producción.",
+      "diagramCaption": "Arquitectura prevista para la versión 0: un comando levanta las tres piezas en local, y producción apunta a Google Cloud.",
+      "diagramLabels": {
+        "compose": "Docker Compose · local",
+        "fe": "Frontend",
+        "feSub": "React · TypeScript · Vite",
+        "api": "API",
+        "apiSub": "FastAPI · SQLAlchemy · Alembic",
+        "db": "Base de datos",
+        "dbSub": "PostgreSQL",
+        "prod": "Destino de producción: Google Cloud",
+        "status": "En progreso · versión 0",
+        "road": "Roadmap: bases → autenticación y roles → turnos"
+      },
+      "context": [
+        "Un refugio de gatos funciona con voluntarios, y cubrir todos los turnos es un problema de coordinación recurrente. Estoy armando una aplicación web para eso, empezando por el calendario de turnos de voluntarios.",
+        "Este proyecto está en progreso. El texto describe el diseño y el roadmap del repositorio, no un producto terminado."
+      ],
+      "constraints": [
+        "Voluntarios y coordinadores necesitan permisos distintos, así que el acceso es por roles desde la primera versión.",
+        "El roadmap prevé la interfaz en catalán, castellano e inglés, con el idioma guardado en el perfil del usuario.",
+        "Un clon limpio tiene que levantar todo con un solo docker compose up, y los cambios llegan a main solo mediante pull requests."
+      ],
+      "decisions": [
+        {
+          "title": "Dos roles y una regla de cobertura",
+          "detail": "El roadmap define los roles voluntario y coordinador. Un turno está cubierto cuando tiene al menos el mínimo de voluntarios (2 por defecto) y al menos un delegado; la capacidad es el máximo."
+        },
+        {
+          "title": "Turnos guardados como instantes UTC con plantillas locales",
+          "detail": "Cada turno guarda su inicio y fin como instantes UTC, mientras que los slots recurrentes se definen en hora local del refugio y se usan para generar una semana de turnos."
+        },
+        {
+          "title": "Decisiones registradas como ADRs, trabajo repartido entre agentes",
+          "detail": "Las decisiones de arquitectura se escriben como ADRs, y el repositorio documenta las convenciones para los agentes de código (Claude Code y Antigravity) que trabajan en él."
+        }
+      ],
+      "outcome": [
+        "Todavía no hay nada entregado. Hasta ahora el repositorio tiene la estructura, las convenciones y el roadmap de la versión 0, cuyo objetivo es una demo completa de coordinador a voluntario: crear voluntarios, publicar turnos, anotarse.",
+        "Las fichas de gatos y las adopciones están previstas después del calendario de turnos."
+      ],
+      "links": [
+        {
+          "label": "Explorar el repositorio en GitHub",
+          "url": "https://github.com/leandroszikora/cat-shelter-management"
+        }
       ]
     }
   ],
@@ -168,42 +455,74 @@
       "year": "2026",
       "system": "Plataforma interna de agentes de IA",
       "context": "Patrón enterprise sanitizado",
-      "stack": ["Python", "FastAPI", "LangChain", "Langfuse", "MCP", "Kubernetes"],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "LangChain",
+        "Langfuse",
+        "MCP",
+        "Kubernetes"
+      ],
       "caseSlug": "ai-agent-platform"
     },
     {
       "year": "2023–2026",
       "system": "Data mesh del lakehouse Phar",
       "context": "Schwarz Digits Spain",
-      "stack": ["Azure", "Databricks", "Unity Catalog", "Terraform"],
+      "stack": [
+        "Azure",
+        "Databricks",
+        "Unity Catalog",
+        "Terraform"
+      ],
       "caseSlug": "unity-catalog-data-mesh"
     },
     {
       "year": "2026",
       "system": "Portfolio multi-agente",
       "context": "Público (lszp-portfolio)",
-      "stack": ["Astro", "TypeScript", "Claude Code", "GitHub Actions"],
+      "stack": [
+        "Astro",
+        "TypeScript",
+        "Claude Code",
+        "GitHub Actions"
+      ],
       "caseSlug": "multi-agent-portfolio"
     },
     {
       "year": "2022–2023",
       "system": "Funcionalidades de plataforma de datos enterprise",
       "context": "Oxigent Technologies",
-      "stack": ["Azure", "Databricks", "Scala"],
+      "stack": [
+        "Azure",
+        "Databricks",
+        "Scala"
+      ],
       "caseSlug": null
     },
     {
       "year": "2021–2022",
       "system": "Pipelines de analítica de negocio",
       "context": "Etermax",
-      "stack": ["Airflow", "Databricks", "Redshift", "S3"],
+      "stack": [
+        "Airflow",
+        "Databricks",
+        "Redshift",
+        "S3"
+      ],
       "caseSlug": null
     },
     {
       "year": "2019–2021",
       "system": "Pipelines de IoT, censo agropecuario y ratings de TV",
       "context": "DBLandIT",
-      "stack": ["PySpark", "AWS Glue", "MongoDB", "Cassandra", "Redis"],
+      "stack": [
+        "PySpark",
+        "AWS Glue",
+        "MongoDB",
+        "Cassandra",
+        "Redis"
+      ],
       "caseSlug": null
     }
   ]

@@ -1,0 +1,100 @@
+---
+import type { CaseSummary } from "./Systems.astro";
+
+interface Props {
+  item: CaseSummary;
+  href: string;
+  readLabel: string;
+}
+
+const { item, href, readLabel } = Astro.props;
+---
+
+<article class="case-card">
+  <p class="case-meta">
+    <span>{item.year}</span> · <span>{item.contextLabel}</span>
+  </p>
+  <h4>
+    <a
+      href={href}
+      data-goatcounter-click={`case/${item.slug}`}
+      data-goatcounter-title={item.title}
+    >
+      {item.title}
+    </a>
+  </h4>
+  <p class="case-summary">{item.summary}</p>
+  <div class="chips">
+    {item.tech.slice(0, 4).map((t) => (
+      <span class="chip">{t}</span>
+    ))}
+  </div>
+  <a
+    class="read-link"
+    href={href}
+    data-goatcounter-click={`case/${item.slug}`}
+    data-goatcounter-title={item.title}
+  >
+    {readLabel} <span aria-hidden="true">→</span>
+  </a>
+</article>
+
+<style>
+  .case-card {
+    background: var(--paper);
+    padding: 1.4rem 1.5rem;
+    transition: background-color 0.2s ease;
+  }
+  .case-card:hover {
+    background: var(--accent-soft);
+  }
+  .case-meta {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .case-card h4 {
+    font-family: var(--display);
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.4rem;
+  }
+  .case-card h4 a {
+    color: var(--ink);
+  }
+  .case-card h4 a:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .case-summary {
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.85rem;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+  }
+  .chip {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    background: var(--chip-bg);
+    color: var(--ink-soft);
+    padding: 0.18rem 0.5rem;
+    border-radius: 3px;
+  }
+  .read-link {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+  }
+</style>

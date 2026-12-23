@@ -1,5 +1,6 @@
 ---
 import Portfolio from "../../layouts/Portfolio.astro";
+import type { CaseSummary } from "../../components/Systems.astro";
 
 import profile from "../../data/es/profile.json";
 import experience from "../../data/es/experience.json";
@@ -14,7 +15,7 @@ import ui from "../../data/es/ui.json";
   locale="es"
   profile={profile}
   experience={experience}
-  cases={casesData.cases}
+  cases={casesData.cases as CaseSummary[]}
   selectedSystems={casesData.selectedSystems}
   speaking={speaking}
   education={education}

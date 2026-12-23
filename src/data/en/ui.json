@@ -38,7 +38,9 @@
   "source": "source",
   "analyticsNote": "This site counts visits and clicks with GoatCounter, without cookies or personal data.",
   "themeToggle": "Toggle dark mode",
-  "langSwitch": { "label": "Language" },
+  "langSwitch": {
+    "label": "Language"
+  },
   "notFound": {
     "title": "Page not found",
     "heading": "This page doesn't exist.",
@@ -67,6 +69,8 @@
       "outcome": "Outcome",
       "related": "Related",
       "moreCases": "Other case studies"
-    }
+    },
+    "projectsTitle": "Open-source projects",
+    "projectsSubtitle": "Public repositories from my GitHub, written up with the same structure."
   }
 }
