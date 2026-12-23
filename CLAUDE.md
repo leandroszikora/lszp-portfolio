@@ -72,6 +72,22 @@ the three languages Leandro speaks.
   no personal data → no consent banner, which is why GA4 was rejected).
   Loaded `async` and last, and failure-tolerant: nothing on the page depends
   on it, and it self-ignores localhost so previews stay out of the stats.
+  GoatCounter stays; a second, first-party pipeline runs beside it (below).
+- **Collector Worker (`worker/`)**: a Cloudflare Worker on
+  `t.leandroszikora.dev` (the apex stays on GitHub Pages, DNS-only; the beacon
+  is cross-origin). `POST /e` takes a `text/plain` JSON beacon
+  (`{e,p,l,r}` = event, path, locale, referrer) from the inline beacon in
+  `Base.astro` and writes one Analytics Engine data point (event, path,
+  locale, referrer host, `cf.country`, device class; no IP, user agent or
+  visitor ID). A daily cron (02:15 UTC) reads yesterday's rows through the SQL
+  API, writes `bronze/dt=YYYY-MM-DD/events.ndjson` to R2 and replaces that
+  day's rows in the D1 `daily_stats` table; `GET /v1/stats` serves 90 days of
+  daily counts, cached one hour. The beacon sends the same events GoatCounter
+  gets (pageview, `data-goatcounter-click` clicks as `click:<name>`, print) and
+  skips localhost and `navigator.webdriver`. Anything it stores must stay in
+  line with the footer `analyticsNote` in the three `ui.json` files. The
+  `edge-engineer` agent owns `worker/`; `npm test` there needs `npm run build`
+  at the root first (the beacon test reads `dist/`).
 - The site is served from the domain root (no Astro `base` subpath), but
   keep building URLs through `import.meta.env.BASE_URL` and the existing
   normalize-then-join helpers — that is what made this migration a one-line
@@ -85,6 +101,7 @@ This repo doubles as a playground for multi-agent development:
 |---|---|---|---|
 | `frontend-dev` | agent (`.claude/agents/`) | opus | Components, styles, layouts, SEO — anything visual |
 | `cicd-engineer` | agent (`.claude/agents/`) | sonnet | GitHub Actions + Pages deployment |
+| `edge-engineer` | agent (`.claude/agents/`) | sonnet | `worker/` collector Worker + its deploy workflow |
 | `interview` | skill (`.claude/skills/`) | — | Content-gathering conversation, updates `src/data/` |
 
 Why the split: **agents** run in the background and can't talk to the user, so
@@ -130,7 +147,14 @@ Every pull request runs `.github/workflows/pr-checks.yml`: the same
 `withastro/action` build, then `npm run check` (`astro check`, strict
 TypeScript and component Props; a type error fails the PR), then
 `lycheeverse/lychee-action` over `dist/` (settings in `lychee.toml`).
-The deploy workflow does not run the type check; it only builds and deploys.
+`deploy.yml` (the site) does not run the type check; it only builds and deploys.
+`.github/workflows/deploy-worker.yml` deploys `worker/` with wrangler on push to
+`main` when it changes, using the `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID` repo secrets (R2 enabled once on the account). A
+separate read-only Account Analytics token in `CLOUDFLARE_ANALYTICS_TOKEN`
+becomes the Worker's runtime `ANALYTICS_SQL_TOKEN`; the deploy token never
+reaches the running Worker. Root `tsconfig.json` excludes `worker/`, which has
+its own.
 Self-links to `leandroszikora.dev` are remapped to the fresh build, YouTube links to the oEmbed endpoint (a removed video's
 watch page still answers 200), and LinkedIn is excluded (it answers bots
 with 999). A new outgoing link that fails there needs fixing or an exclude

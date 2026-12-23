@@ -1,0 +1,31 @@
+name = "lszp-collector"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+# The apex stays on GitHub Pages untouched; only this subdomain is served by
+# the Worker. The beacon is cross-origin, so no certificate on the apex is at risk.
+routes = [{ pattern = "t.leandroszikora.dev", custom_domain = true }]
+
+[triggers]
+# 02:15 UTC: yesterday (UTC) is complete and Analytics Engine has ingested it.
+crons = ["15 2 * * *"]
+
+[[analytics_engine_datasets]]
+binding = "EVENTS"
+dataset = "portfolio_events"
+
+# No ids: wrangler provisions these on the first deploy.
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-stats"
+
+[[r2_buckets]]
+binding = "BRONZE"
+bucket_name = "portfolio-bronze"
+
+[vars]
+ALLOWED_ORIGINS = "https://leandroszikora.dev,https://www.leandroszikora.dev"
+DATASET = "portfolio_events"
+# Set by the deploy workflow from the CLOUDFLARE_ACCOUNT_ID repo secret.
+ACCOUNT_ID = ""
+SQL_API_BASE = "https://api.cloudflare.com"

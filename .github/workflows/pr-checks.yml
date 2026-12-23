@@ -43,3 +43,31 @@ jobs:
             --root-dir '${{ github.workspace }}/dist'
             --remap '^https://leandroszikora\.dev/(.*)$ file://${{ github.workspace }}/dist/$1'
             'dist/**/*.html'
+
+  # The collector Worker is not part of the Astro build, so it has its own
+  # type check and tests (the beacon test needs dist/ and runs locally only).
+  worker:
+    name: Type-check and test the Worker
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Test
+        run: npm run test:worker
