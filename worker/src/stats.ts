@@ -17,19 +17,33 @@ const DAYS = 90;
 interface Row {
   day: string;
   event: string;
+  path: string;
   locale: string;
+  referrer_host: string;
   count: number;
 }
 
 export function shapeStats(rows: Row[]) {
-  const byDay = new Map<string, { date: string; pageviews: number; events: Record<string, number>; locales: Record<string, number> }>();
+  const byDay = new Map<
+    string,
+    {
+      date: string;
+      pageviews: number;
+      events: Record<string, number>;
+      locales: Record<string, number>;
+      pages: Record<string, number>;
+      referrers: Record<string, number>;
+    }
+  >();
   for (const r of rows) {
     let d = byDay.get(r.day);
-    if (!d) byDay.set(r.day, (d = { date: r.day, pageviews: 0, events: {}, locales: {} }));
+    if (!d) byDay.set(r.day, (d = { date: r.day, pageviews: 0, events: {}, locales: {}, pages: {}, referrers: {} }));
     d.events[r.event] = (d.events[r.event] ?? 0) + r.count;
     if (r.event === "pageview") {
       d.pageviews += r.count;
       d.locales[r.locale] = (d.locales[r.locale] ?? 0) + r.count;
+      d.pages[r.path] = (d.pages[r.path] ?? 0) + r.count;
+      if (r.referrer_host) d.referrers[r.referrer_host] = (d.referrers[r.referrer_host] ?? 0) + r.count;
     }
   }
   return [...byDay.values()].sort((a, b) => a.date.localeCompare(b.date));
@@ -50,9 +64,9 @@ export async function handleStats(request: Request, env: Env): Promise<Response>
 
   await env.DB.exec(SCHEMA.replace(/\n\s*/g, " "));
   const { results } = await env.DB.prepare(
-    `SELECT day, event, locale, SUM(count) AS count FROM daily_stats
+    `SELECT day, event, path, locale, referrer_host, SUM(count) AS count FROM daily_stats
      WHERE day IN (SELECT DISTINCT day FROM daily_stats ORDER BY day DESC LIMIT ?)
-     GROUP BY day, event, locale`
+     GROUP BY day, event, path, locale, referrer_host`
   )
     .bind(DAYS)
     .all<Row>();

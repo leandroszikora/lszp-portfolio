@@ -72,5 +72,31 @@
     },
     "projectsTitle": "Proyectos open source",
     "projectsSubtitle": "Repositorios públicos de mi GitHub, documentados con la misma estructura."
+  },
+  "stats": {
+    "footerLink": "estadísticas",
+    "title": "Estadísticas del sitio",
+    "description": "Números públicos y sin cookies de este portfolio: visitas por día, páginas más vistas, eventos y sitios de origen.",
+    "heading": "Estadísticas del sitio",
+    "intro": "Números públicos de mi propio colector sin cookies: sin direcciones IP ni identificadores de visitante. La página se reconstruye cada mañana.",
+    "asOf": "Números obtenidos el {date}.",
+    "stale": "El colector no respondió, así que estos son los últimos números que tengo, del {date}.",
+    "empty": "Todavía no hay números que mostrar. El colector aún no ha publicado datos.",
+    "back": "Volver al portfolio",
+    "daily": {
+      "heading": "Visitas por día",
+      "summary": "{count} visitas en los últimos {days} días",
+      "alt": "Gráfico de barras de visitas por día. El día con más visitas, {date}, tuvo {count}.",
+      "peak": "Día con más visitas: {date}, {count} visitas"
+    },
+    "topPages": "Páginas más vistas",
+    "referrers": "Sitios de origen",
+    "noReferrers": "Todavía no hay sitios de origen.",
+    "events": {
+      "heading": "Eventos",
+      "prints": "Impresiones del CV",
+      "talkClicks": "Clics en charlas",
+      "languageSwitches": "Cambios de idioma"
+    }
   }
 }

@@ -72,5 +72,31 @@
     },
     "projectsTitle": "Open-source projects",
     "projectsSubtitle": "Public repositories from my GitHub, written up with the same structure."
+  },
+  "stats": {
+    "footerLink": "stats",
+    "title": "Site stats",
+    "description": "Public, cookieless numbers for this portfolio: views per day, top pages, events and referrer sites.",
+    "heading": "Site stats",
+    "intro": "Public numbers from my own cookieless collector: no IP addresses, no visitor IDs. The page is rebuilt every morning.",
+    "asOf": "Numbers fetched on {date}.",
+    "stale": "The collector did not answer, so these are the last numbers I have, from {date}.",
+    "empty": "No numbers to show yet. The collector has not published any data.",
+    "back": "Back to the portfolio",
+    "daily": {
+      "heading": "Views per day",
+      "summary": "{count} views in the last {days} days",
+      "alt": "Bar chart of page views per day. The busiest day, {date}, had {count} views.",
+      "peak": "Busiest day: {date}, {count} views"
+    },
+    "topPages": "Top pages",
+    "referrers": "Referrer sites",
+    "noReferrers": "No referrer sites yet.",
+    "events": {
+      "heading": "Events",
+      "prints": "CV prints",
+      "talkClicks": "Talk clicks",
+      "languageSwitches": "Language switches"
+    }
   }
 }

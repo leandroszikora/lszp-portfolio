@@ -72,5 +72,31 @@
     },
     "projectsTitle": "Projectes open source",
     "projectsSubtitle": "Repositoris públics del meu GitHub, documentats amb la mateixa estructura."
+  },
+  "stats": {
+    "footerLink": "estadístiques",
+    "title": "Estadístiques del lloc",
+    "description": "Números públics i sense galetes d'aquest portfolio: visites per dia, pàgines més vistes, esdeveniments i llocs d'origen.",
+    "heading": "Estadístiques del lloc",
+    "intro": "Números públics del meu propi col·lector sense galetes: sense adreces IP ni identificadors de visitant. La pàgina es reconstrueix cada matí.",
+    "asOf": "Números obtinguts el {date}.",
+    "stale": "El col·lector no ha respost, així que aquests són els últims números que tinc, del {date}.",
+    "empty": "Encara no hi ha números per mostrar. El col·lector encara no ha publicat dades.",
+    "back": "Tornar al portfolio",
+    "daily": {
+      "heading": "Visites per dia",
+      "summary": "{count} visites en els últims {days} dies",
+      "alt": "Gràfic de barres de visites per dia. El dia amb més visites, {date}, en va tenir {count}.",
+      "peak": "Dia amb més visites: {date}, {count} visites"
+    },
+    "topPages": "Pàgines més vistes",
+    "referrers": "Llocs d'origen",
+    "noReferrers": "Encara no hi ha llocs d'origen.",
+    "events": {
+      "heading": "Esdeveniments",
+      "prints": "Impressions del CV",
+      "talkClicks": "Clics a xerrades",
+      "languageSwitches": "Canvis d'idioma"
+    }
   }
 }

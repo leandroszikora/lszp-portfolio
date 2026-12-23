@@ -1,0 +1,18 @@
+---
+import Stats from "../layouts/Stats.astro";
+
+import profile from "../data/en/profile.json";
+import experience from "../data/en/experience.json";
+import casesData from "../data/en/cases.json";
+import education from "../data/en/education.json";
+import ui from "../data/en/ui.json";
+---
+
+<Stats
+  locale="en"
+  profile={profile}
+  experience={experience}
+  cases={casesData.cases}
+  education={education}
+  ui={ui}
+/>

@@ -73,6 +73,7 @@ interface Props {
     builtWith: string;
     source: string;
     analyticsNote: string;
+    stats: { footerLink: string };
     themeToggle: string;
     langSwitch: { label: string };
     systems: {
@@ -205,7 +206,7 @@ const otherCases = allCases.filter((c) => c.slug !== study.slug);
       </nav>
     </main>
 
-    <Footer profile={profile} ui={ui} />
+    <Footer profile={profile} ui={ui} statsHref={localePageHref(locale, "stats/")} />
   </div>
 </Base>
 
