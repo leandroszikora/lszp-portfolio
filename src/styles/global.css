@@ -6,8 +6,8 @@
   --ink: #1D1C1A;
   --ink-soft: #57544E;
   --line: #E5E2DB;
-  --accent: #2547C9;
-  --accent-soft: #EDF0FB;
+  --accent: #C8102E;
+  --accent-soft: #FAEDEC;
   --chip-bg: #F1EFE9;
 
   --display: "Avenir Next", "Avenir", "Futura", "Trebuchet MS", "Segoe UI", sans-serif;
@@ -22,19 +22,19 @@
     --ink: #EDEBE6;
     --ink-soft: #A5A199;
     --line: #2C2A26;
-    --accent: #7D96F0;
-    --accent-soft: #1E2440;
+    --accent: #FF5A52;
+    --accent-soft: #2E1816;
     --chip-bg: #232120;
   }
 }
 
 :root[data-theme="dark"] {
   --paper: #161513; --ink: #EDEBE6; --ink-soft: #A5A199; --line: #2C2A26;
-  --accent: #7D96F0; --accent-soft: #1E2440; --chip-bg: #232120;
+  --accent: #FF5A52; --accent-soft: #2E1816; --chip-bg: #232120;
 }
 :root[data-theme="light"] {
   --paper: #FBFAF8; --ink: #1D1C1A; --ink-soft: #57544E; --line: #E5E2DB;
-  --accent: #2547C9; --accent-soft: #EDF0FB; --chip-bg: #F1EFE9;
+  --accent: #C8102E; --accent-soft: #FAEDEC; --chip-bg: #F1EFE9;
 }
 
 /* ============================================================

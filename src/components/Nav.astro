@@ -1,5 +1,5 @@
 ---
-import type { LocaleLink } from "../i18n/locales";
+import { asset, type LocaleLink } from "../i18n/locales";
 
 interface Props {
   brand: string;
@@ -25,16 +25,24 @@ interface Props {
 const { brand, ui, langLinks, homeHref = "" } = Astro.props;
 const currentLocale = langLinks.find((l) => l.current)?.code;
 const sectionHref = (id: string) => `${homeHref}#${id}`;
+const markLight = asset("brand/ls-mark.svg");
+const markDark = asset("brand/ls-mark-dark.svg");
 ---
 
 <nav aria-label={ui.nav.label}>
   {
     homeHref ? (
       <a class="brand" href={homeHref}>
+        <img class="mark mark-light" src={markLight} width="22" height="22" alt="" />
+        <img class="mark mark-dark" src={markDark} width="22" height="22" alt="" />
         {brand.toLowerCase()}
       </a>
     ) : (
-      <span class="brand">{brand.toLowerCase()}</span>
+      <span class="brand">
+        <img class="mark mark-light" src={markLight} width="22" height="22" alt="" />
+        <img class="mark mark-dark" src={markDark} width="22" height="22" alt="" />
+        {brand.toLowerCase()}
+      </span>
     )
   }
   <a href={sectionHref("about")}>{ui.nav.about}</a>
@@ -113,10 +121,30 @@ const sectionHref = (id: string) => `${homeHref}#${id}`;
     color: var(--accent);
   }
   nav .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     color: var(--ink);
     font-weight: 600;
     margin-right: auto;
   }
+  /* The brand guide pairs the ink-tile mark with light surfaces and the
+     paper-tile mark with dark ones, so the two files swap with the theme the
+     same way the toggle icons do. The name beside it carries the meaning,
+     hence the empty alt. */
+  .mark {
+    flex-shrink: 0;
+    display: block;
+  }
+  .mark-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .mark-light { display: none; }
+    .mark-dark { display: block; }
+  }
+  :global(:root[data-theme="light"]) .mark-light { display: block; }
+  :global(:root[data-theme="light"]) .mark-dark { display: none; }
+  :global(:root[data-theme="dark"]) .mark-light { display: none; }
+  :global(:root[data-theme="dark"]) .mark-dark { display: block; }
   /* Switcher + theme toggle travel together, so they wrap as one unit and
      the toggle is never orphaned on a line of its own. */
   .nav-actions {

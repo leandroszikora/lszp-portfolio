@@ -17,13 +17,18 @@ interface Props {
 const { profile } = Astro.props;
 
 const photo = asset("photo.jpg");
+
+// The brand's one red element in the hero is the headline's closing full
+// stop, so a headline ending in "." renders that character in the accent.
+const endsWithStop = profile.headline.endsWith(".");
+const headlineBody = endsWithStop ? profile.headline.slice(0, -1) : profile.headline;
 ---
 
 <header class="hero">
   <div class="hero-row">
     <div class="hero-text">
       <p class="kicker">{profile.role} · {profile.location}</p>
-      <h1>{profile.headline}</h1>
+      <h1>{headlineBody}{endsWithStop && <span class="stop">.</span>}</h1>
       <p class="tagline">{profile.tagline}</p>
       <div class="hero-links">
         <a
@@ -80,6 +85,9 @@ const photo = asset("photo.jpg");
     letter-spacing: -0.03em;
     text-wrap: balance;
     margin-bottom: 1.25rem;
+  }
+  .stop {
+    color: var(--accent);
   }
   .tagline {
     font-size: 1.12rem;
