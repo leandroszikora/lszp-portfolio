@@ -35,6 +35,9 @@ jobs:
       - name: Type-check with Astro check
         run: npm run check
 
+      - name: Test the stats aggregation
+        run: npm test
+
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:

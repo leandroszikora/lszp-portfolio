@@ -12,6 +12,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # The /stats pages are built from the collector's numbers, so the site is
+  # rebuilt each morning, after the collector's own daily job (02:15 UTC) has
+  # written yesterday's rows.
+  schedule:
+    - cron: "45 3 * * *"
 
 permissions:
   contents: read
@@ -28,6 +33,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      # Last good stats numbers (.stats-cache/): the build falls back to them,
+      # with their date, when the collector does not answer. The key is unique
+      # per run so every build saves; restore-keys picks up the newest.
+      - name: Restore last stats numbers
+        uses: actions/cache@v4
+        with:
+          path: .stats-cache
+          key: stats-${{ github.run_id }}
+          restore-keys: stats-
 
       - name: Build with Astro
         uses: withastro/action@v6

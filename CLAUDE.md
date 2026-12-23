@@ -82,12 +82,24 @@ the three languages Leandro speaks.
   visitor ID). A daily cron (02:15 UTC) reads yesterday's rows through the SQL
   API, writes `bronze/dt=YYYY-MM-DD/events.ndjson` to R2 and replaces that
   day's rows in the D1 `daily_stats` table; `GET /v1/stats` serves 90 days of
-  daily counts, cached one hour. The beacon sends the same events GoatCounter
+  daily counts (views, events, locales, pages and referrer sites per day), cached one hour. The beacon sends the same events GoatCounter
   gets (pageview, `data-goatcounter-click` clicks as `click:<name>`, print) and
   skips localhost and `navigator.webdriver`. Anything it stores must stay in
   line with the footer `analyticsNote` in the three `ui.json` files. The
   `edge-engineer` agent owns `worker/`; `npm test` there needs `npm run build`
   at the root first (the beacon test reads `dist/`).
+- **Stats page**: `/stats`, `/es/stats`, `/ca/stats` (`layouts/Stats.astro`, linked
+  from the footer) show daily views, top pages, referrer sites and the CV-print /
+  talk-click / language-switch totals from `GET /v1/stats`. `src/lib/stats.ts`
+  fetches it once per build (`STATS_URL` overrides the endpoint) and keeps the last
+  good answer in `.stats-cache/` (gitignored); if the collector does not answer, the
+  page shows those numbers with their date and says so, or an empty state when there
+  are none. `deploy.yml` also runs on a daily cron (03:45 UTC, after the collector's
+  02:15 job) and restores `.stats-cache/` through `actions/cache`. Charts are static
+  SVG, no JS; the busiest day is the page's one `--accent` element. Event groups
+  come from the beacon's names (`print/*`, `click:talk*`, `click:lang/*`), so renaming
+  a `data-goatcounter-click` also changes what the page counts. `npm test` runs the
+  aggregation tests.
 - The site is served from the domain root (no Astro `base` subpath), but
   keep building URLs through `import.meta.env.BASE_URL` and the existing
   normalize-then-join helpers — that is what made this migration a one-line

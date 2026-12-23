@@ -1,0 +1,251 @@
+---
+/* Public stats page, one per locale. Numbers come from the collector's
+   GET /v1/stats at build time (see src/lib/stats.ts); the charts are static
+   SVG, so the page needs no JavaScript. */
+import Base from "./Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { currentEmployer, knowsAboutFrom } from "../lib/seo";
+import { loadStats, summarize, type Ranked } from "../lib/stats";
+import { localeHref, localeLinks, localePageHref, type Locale } from "../i18n/locales";
+
+interface Props {
+  locale: Locale;
+  experience: { company: string; end?: string | null; upcoming?: boolean; tech: string[] }[];
+  cases: { tech: string[] }[];
+  profile: {
+    name: string; role: string; location: string; tagline: string;
+    email: string; linkedin: string; github: string; repo: string;
+  };
+  education: { school: string };
+  ui: {
+    nav: { label: string; about: string; experience: string; systems: string; speaking: string; education: string };
+    skipToContent: string;
+    siteName: string;
+    cta: string;
+    builtWith: string;
+    source: string;
+    analyticsNote: string;
+    themeToggle: string;
+    langSwitch: { label: string };
+    stats: {
+      footerLink: string; title: string; description: string; heading: string; intro: string;
+      asOf: string; stale: string; empty: string; back: string;
+      daily: { heading: string; summary: string; alt: string; peak: string };
+      topPages: string; referrers: string; noReferrers: string;
+      events: { heading: string; prints: string; talkClicks: string; languageSwitches: string };
+    };
+  };
+}
+
+const { locale, experience, cases, profile, education, ui } = Astro.props;
+const t = ui.stats;
+const fill = (s: string, v: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]));
+const num = new Intl.NumberFormat(locale);
+const dateFmt = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
+const day = (iso: string) => dateFmt.format(new Date(`${iso}T00:00:00Z`));
+
+const loaded = await loadStats();
+const sum = loaded ? summarize(loaded.days) : null;
+const hasData = !!sum && sum.days.length > 0;
+
+// Chart geometry: one bar per day in a 720 x 160 box.
+const W = 720;
+const H = 160;
+const max = hasData ? Math.max(...sum!.days.map((d) => d.views), 1) : 1;
+const slot = hasData ? W / sum!.days.length : W;
+const peak = hasData
+  ? sum!.days.reduce((best, d) => (d.views > best.views ? d : best), sum!.days[0])
+  : null;
+const bars = hasData
+  ? sum!.days.map((d, i) => {
+      const h = d.views === 0 ? 0 : Math.max((d.views / max) * H, 2);
+      return { x: i * slot, y: H - h, w: Math.max(slot - 2, 1), h, d, peak: d === peak };
+    })
+  : [];
+
+const share = (rows: Ranked[]) => {
+  const top = Math.max(...rows.map((r) => r.count), 1);
+  return rows.map((r) => ({ ...r, pct: (r.count / top) * 100 }));
+};
+const eventRows = sum
+  ? share([
+      { key: t.events.prints, count: sum.events.prints },
+      { key: t.events.talkClicks, count: sum.events.talkClicks },
+      { key: t.events.languageSwitches, count: sum.events.languageSwitches },
+    ])
+  : [];
+
+const pageSubpath = "stats/";
+const langLinks = localeLinks(locale, pageSubpath);
+---
+
+<Base
+  locale={locale}
+  profile={profile}
+  education={education}
+  siteName={ui.siteName}
+  worksFor={currentEmployer(experience)}
+  knowsAbout={knowsAboutFrom(experience, cases as any)}
+  title={`${t.title} — ${profile.name}`}
+  description={t.description}
+  path={pageSubpath}
+>
+  <a class="skip-link" href="#main">{ui.skipToContent}</a>
+  <div class="wrap">
+    <Nav brand={profile.name} ui={ui} langLinks={langLinks} homeHref={localeHref(locale)} />
+
+    <main id="main" class="stats-main">
+      <p class="back-wrap">
+        <a href={localeHref(locale)} class="back-link"><span aria-hidden="true">←</span> {t.back}</a>
+      </p>
+      <h1>{t.heading}</h1>
+      <p class="lead">{t.intro}</p>
+
+      {
+        loaded && (
+          <p class="as-of" data-stale={loaded.stale}>
+            {loaded.stale ? fill(t.stale, { date: day(loaded.asOf) }) : fill(t.asOf, { date: day(loaded.asOf) })}
+          </p>
+        )
+      }
+
+      {
+        !hasData || !sum ? (
+          <p class="empty">{t.empty}</p>
+        ) : (
+          <>
+            <section class="block" aria-labelledby="daily-h">
+              <h2 id="daily-h">{t.daily.heading}</h2>
+              <p class="figure-sum">
+                {fill(t.daily.summary, { count: num.format(sum.totalViews), days: sum.days.length })}
+              </p>
+              <figure>
+                <svg
+                  viewBox={`0 0 ${W} ${H}`}
+                  width="100%"
+                  role="img"
+                  aria-label={fill(t.daily.alt, { date: day(peak!.date), count: num.format(peak!.views) })}
+                  preserveAspectRatio="none"
+                >
+                  <line x1="0" y1={H - 0.5} x2={W} y2={H - 0.5} class="axis" />
+                  {
+                    bars.map((b) => (
+                      <rect x={b.x} y={b.y} width={b.w} height={b.h} class={b.peak ? "bar peak" : "bar"}>
+                        <title>{`${day(b.d.date)}: ${num.format(b.d.views)}`}</title>
+                      </rect>
+                    ))
+                  }
+                </svg>
+                <figcaption>
+                  <span>{day(sum.days[0].date)}</span>
+                  <span class="peak-note">{fill(t.daily.peak, { date: day(peak!.date), count: num.format(peak!.views) })}</span>
+                  <span>{day(sum.days[sum.days.length - 1].date)}</span>
+                </figcaption>
+              </figure>
+            </section>
+
+            <div class="grid">
+              <section class="block" aria-labelledby="pages-h">
+                <h2 id="pages-h">{t.topPages}</h2>
+                <ul class="rows">
+                  {
+                    share(sum.topPages).map((r) => (
+                      <li>
+                        <span class="label mono">{r.key}</span>
+                        <span class="value">{num.format(r.count)}</span>
+                        <svg viewBox="0 0 100 3" preserveAspectRatio="none" aria-hidden="true">
+                          <rect width="100" height="3" class="track" />
+                          <rect width={r.pct} height="3" class="fill" />
+                        </svg>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </section>
+
+              <section class="block" aria-labelledby="refs-h">
+                <h2 id="refs-h">{t.referrers}</h2>
+                {
+                  sum.referrers.length === 0 ? (
+                    <p class="muted">{t.noReferrers}</p>
+                  ) : (
+                    <ul class="rows">
+                      {
+                        share(sum.referrers).map((r) => (
+                          <li>
+                            <span class="label mono">{r.key}</span>
+                            <span class="value">{num.format(r.count)}</span>
+                            <svg viewBox="0 0 100 3" preserveAspectRatio="none" aria-hidden="true">
+                              <rect width="100" height="3" class="track" />
+                              <rect width={r.pct} height="3" class="fill" />
+                            </svg>
+                          </li>
+                        ))
+                      }
+                    </ul>
+                  )
+                }
+              </section>
+
+              <section class="block" aria-labelledby="events-h">
+                <h2 id="events-h">{t.events.heading}</h2>
+                <ul class="rows">
+                  {
+                    eventRows.map((r) => (
+                      <li>
+                        <span class="label">{r.key}</span>
+                        <span class="value">{num.format(r.count)}</span>
+                        <svg viewBox="0 0 100 3" preserveAspectRatio="none" aria-hidden="true">
+                          <rect width="100" height="3" class="track" />
+                          <rect width={r.pct} height="3" class="fill" />
+                        </svg>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </section>
+            </div>
+          </>
+        )
+      }
+    </main>
+    <Footer profile={profile} ui={ui} statsHref={localePageHref(locale, pageSubpath)} />
+  </div>
+</Base>
+
+<style>
+  .stats-main { padding: 2.5rem 0 2rem; }
+  .back-wrap { margin-bottom: 1.75rem; }
+  .back-link { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--ink-soft); }
+  .back-link:hover { color: var(--accent); }
+  h1 { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 1rem; }
+  .lead { font-size: 1.05rem; color: var(--ink-soft); max-width: 39rem; margin-bottom: 1rem; text-wrap: pretty; }
+  .as-of, .empty, .muted { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 2rem; }
+  .as-of[data-stale="true"] { border-left: 2px solid var(--ink-soft); padding-left: 0.75rem; }
+  .block { padding: 2rem 0; border-top: 1px solid var(--line); }
+  .block h2 { font-size: 1.2rem; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+  .figure-sum { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-soft); margin-bottom: 1rem; font-variant-numeric: tabular-nums; }
+  figure { margin: 0; }
+  figure svg { display: block; height: 160px; }
+  .axis { stroke: var(--line); stroke-width: 1; }
+  .bar { fill: var(--ink-soft); }
+  /* The single red element on the page: the busiest day. */
+  .bar.peak { fill: var(--accent); }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 0.5rem; font-family: var(--mono); font-size: 0.7rem; color: var(--ink-soft); }
+  .peak-note { order: 3; flex-basis: 100%; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); column-gap: 2.5rem; }
+  .rows { list-style: none; padding: 0; margin: 0; }
+  .rows li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; align-items: baseline; margin-bottom: 0.9rem; font-size: 0.9rem; }
+  .rows .label { overflow-wrap: anywhere; }
+  .rows .mono { font-family: var(--mono); font-size: 0.8rem; }
+  .rows .value { font-family: var(--mono); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+  .rows svg { grid-column: 1 / -1; width: 100%; height: 3px; display: block; }
+  .track { fill: var(--line); }
+  .fill { fill: var(--ink-soft); }
+  @media print {
+    .bar.peak { fill: var(--accent); }
+    .block { break-inside: avoid; }
+  }
+</style>
