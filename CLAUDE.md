@@ -147,12 +147,14 @@ Every pull request runs `.github/workflows/pr-checks.yml`: the same
 `withastro/action` build, then `npm run check` (`astro check`, strict
 TypeScript and component Props; a type error fails the PR), then
 `lycheeverse/lychee-action` over `dist/` (settings in `lychee.toml`).
-The deploy workflow does not run the type check; it only builds and deploys.
+`deploy.yml` (the site) does not run the type check; it only builds and deploys.
 `.github/workflows/deploy-worker.yml` deploys `worker/` with wrangler on push to
 `main` when it changes, using the `CLOUDFLARE_API_TOKEN` and
-`CLOUDFLARE_ACCOUNT_ID` repo secrets (R2 enabled once on the account; the token
-also becomes the Worker's `ANALYTICS_SQL_TOKEN`, so it needs Account Analytics
-read). Root `tsconfig.json` excludes `worker/`, which has its own.
+`CLOUDFLARE_ACCOUNT_ID` repo secrets (R2 enabled once on the account). A
+separate read-only Account Analytics token in `CLOUDFLARE_ANALYTICS_TOKEN`
+becomes the Worker's runtime `ANALYTICS_SQL_TOKEN`; the deploy token never
+reaches the running Worker. Root `tsconfig.json` excludes `worker/`, which has
+its own.
 Self-links to `leandroszikora.dev` are remapped to the fresh build, YouTube links to the oEmbed endpoint (a removed video's
 watch page still answers 200), and LinkedIn is excluded (it answers bots
 with 999). A new outgoing link that fails there needs fixing or an exclude

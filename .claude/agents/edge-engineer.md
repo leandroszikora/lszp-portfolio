@@ -38,5 +38,6 @@ proxied); you own the first-party analytics Worker on `t.leandroszikora.dev`.
 - Tests are `npm test` in `worker/` (node test runner, real local D1/R2 via
   wrangler's `getPlatformProxy`); the beacon test reads `dist/`, so run the
   root `npm run build` first. Check bundling with `npx wrangler deploy --dry-run`.
-- Secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) are repo secrets;
+- Secrets (`CLOUDFLARE_API_TOKEN` for deploys, `CLOUDFLARE_ACCOUNT_ID`, and the
+  read-only `CLOUDFLARE_ANALYTICS_TOKEN` the Worker holds at runtime) are repo secrets;
   never print or commit them.

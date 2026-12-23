@@ -1,8 +1,10 @@
 # Deploy the analytics collector Worker (worker/) to Cloudflare when it changes.
 #
-# Needs two repo secrets: CLOUDFLARE_API_TOKEN (edit Workers, D1 and R2, plus
-# Account Analytics read: the same token is stored as the Worker's SQL API
-# secret) and CLOUDFLARE_ACCOUNT_ID. R2 must be enabled on the account once.
+# Needs three repo secrets: CLOUDFLARE_API_TOKEN (deploys: edit Workers, D1 and
+# R2), CLOUDFLARE_ACCOUNT_ID, and CLOUDFLARE_ANALYTICS_TOKEN, a separate
+# read-only Account Analytics token that becomes the Worker's runtime SQL API
+# secret, so the public Worker never holds a token that can rewrite the account.
+# R2 must be enabled on the account once.
 name: Deploy collector Worker
 
 on:
@@ -54,4 +56,6 @@ jobs:
 
       # The cron reads Analytics Engine through the SQL API with this secret.
       - name: Set SQL API secret
-        run: printf %s "$CLOUDFLARE_API_TOKEN" | npx wrangler secret put ANALYTICS_SQL_TOKEN
+        env:
+          ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
+        run: printf %s "$ANALYTICS_TOKEN" | npx wrangler secret put ANALYTICS_SQL_TOKEN
