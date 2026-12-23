@@ -17,7 +17,15 @@ export interface CaseStudyData {
   title: string;
   summary: string;
   tech: string[];
-  diagram: "unity-catalog-mesh" | "ai-agent-platform" | "multi-agent-portfolio";
+  kind: "work" | "project";
+  diagram:
+    | "unity-catalog-mesh"
+    | "ai-agent-platform"
+    | "multi-agent-portfolio"
+    | "dotnet-serving"
+    | "airflow-medallion"
+    | "obsidian-vault"
+    | "cat-shelter";
   diagramAlt: string;
   diagramCaption: string;
   diagramLabels: Record<string, string | undefined>;

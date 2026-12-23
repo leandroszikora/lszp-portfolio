@@ -1,4 +1,5 @@
 ---
+import CaseCard from "./CaseCard.astro";
 import { localePageHref, type Locale } from "../i18n/locales";
 
 export interface CaseSummary {
@@ -8,6 +9,7 @@ export interface CaseSummary {
   title: string;
   summary: string;
   tech: string[];
+  kind: "work" | "project";
 }
 
 export interface SelectedSystem {
@@ -26,6 +28,8 @@ interface Props {
     sections: { systems: string };
     systems: {
       caseStudiesTitle: string;
+      projectsTitle: string;
+      projectsSubtitle: string;
       readCase: string;
       selectedTitle: string;
       selectedSubtitle: string;
@@ -43,6 +47,8 @@ interface Props {
 }
 
 const { locale, cases, selectedSystems, ui } = Astro.props;
+const workCases = cases.filter((c) => c.kind === "work");
+const projectCases = cases.filter((c) => c.kind === "project");
 const caseUrl = (slug: string) => localePageHref(locale, `cases/${slug}/`);
 ---
 
@@ -52,35 +58,8 @@ const caseUrl = (slug: string) => localePageHref(locale, `cases/${slug}/`);
   <h3 class="subhead">{ui.systems.caseStudiesTitle}</h3>
   <div class="cases-grid">
     {
-      cases.map((item) => (
-        <article class="case-card">
-          <p class="case-meta">
-            <span>{item.year}</span> · <span>{item.contextLabel}</span>
-          </p>
-          <h4>
-            <a
-              href={caseUrl(item.slug)}
-              data-goatcounter-click={`case/${item.slug}`}
-              data-goatcounter-title={item.title}
-            >
-              {item.title}
-            </a>
-          </h4>
-          <p class="case-summary">{item.summary}</p>
-          <div class="chips">
-            {item.tech.slice(0, 4).map((t) => (
-              <span class="chip">{t}</span>
-            ))}
-          </div>
-          <a
-            class="read-link"
-            href={caseUrl(item.slug)}
-            data-goatcounter-click={`case/${item.slug}`}
-            data-goatcounter-title={item.title}
-          >
-            {ui.systems.readCase} <span aria-hidden="true">→</span>
-          </a>
-        </article>
+      workCases.map((item) => (
+        <CaseCard item={item} href={caseUrl(item.slug)} readLabel={ui.systems.readCase} />
       ))
     }
   </div>
@@ -127,6 +106,19 @@ const caseUrl = (slug: string) => localePageHref(locale, `cases/${slug}/`);
       </table>
     </div>
   </div>
+  {
+    projectCases.length > 0 && (
+      <div class="projects-wrap">
+        <h3 class="subhead">{ui.systems.projectsTitle}</h3>
+        <p class="selected-sub">{ui.systems.projectsSubtitle}</p>
+        <div class="cases-grid">
+          {projectCases.map((item) => (
+            <CaseCard item={item} href={caseUrl(item.slug)} readLabel={ui.systems.readCase} />
+          ))}
+        </div>
+      </div>
+    )
+  }
 </section>
 
 <style>
@@ -162,62 +154,8 @@ const caseUrl = (slug: string) => localePageHref(locale, `cases/${slug}/`);
     border-radius: 8px;
     overflow: hidden;
   }
-  .case-card {
-    background: var(--paper);
-    padding: 1.4rem 1.5rem;
-    transition: background-color 0.2s ease;
-  }
-  .case-card:hover {
-    background: var(--accent-soft);
-  }
-  .case-meta {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--accent);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 0.35rem;
-    font-variant-numeric: tabular-nums;
-  }
-  .case-card h4 {
-    font-family: var(--display);
-    font-size: 1.12rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin-bottom: 0.4rem;
-  }
-  .case-card h4 a {
-    color: var(--ink);
-  }
-  .case-card h4 a:hover {
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .case-summary {
-    font-size: 0.93rem;
-    color: var(--ink-soft);
-    margin-bottom: 0.85rem;
-  }
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    margin-bottom: 0.85rem;
-  }
-  .chip {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.03em;
-    background: var(--chip-bg);
-    color: var(--ink-soft);
-    padding: 0.18rem 0.5rem;
-    border-radius: 3px;
-  }
-  .read-link {
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.04em;
+  .projects-wrap {
+    margin-top: 2.75rem;
   }
   .selected-wrap {
     margin-top: 2.75rem;
