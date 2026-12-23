@@ -76,6 +76,11 @@ const ogImageAlt =
 const ogLocale = LOCALES[locale].ogLocale;
 
 const personId = `${localeAbsUrl(DEFAULT_LOCALE, site, "")}#person`;
+
+// Own analytics collector (worker/): a Cloudflare Worker on its own subdomain,
+// so the apex stays on GitHub Pages and the beacon is cross-origin.
+const collectorUrl = "https://t.leandroszikora.dev/e";
+
 const personSchema = {
   "@type": "Person",
   "@id": personId,
@@ -276,6 +281,45 @@ const jsonLd = {
             selectBio();
           }
         });
+      })();
+    </script>
+
+    <!-- Analytics: own first-party collector (worker/). Same events GoatCounter
+         gets: pageview, data-goatcounter-click clicks, print. Sent as text/plain
+         so the browser needs no CORS preflight. Skipped on localhost and for
+         automated browsers; any failure is swallowed, nothing depends on it. -->
+    <script is:inline define:vars={{ collectorUrl }}>
+      (function () {
+        try {
+          var h = location.hostname;
+          if (h === "localhost" || h === "127.0.0.1" || h === "[::1]" || h === "::1" || h.slice(-6) === ".local") return;
+          if (navigator.webdriver) return;
+          var send = function (event, referrer) {
+            try {
+              var body = JSON.stringify({
+                e: event,
+                p: location.pathname,
+                l: document.documentElement.lang || "en",
+                r: referrer || "",
+              });
+              if (navigator.sendBeacon && navigator.sendBeacon(collectorUrl, new Blob([body], { type: "text/plain" }))) return;
+              fetch(collectorUrl, { method: "POST", body: body, headers: { "Content-Type": "text/plain" }, keepalive: true, mode: "no-cors" }).catch(function () {});
+            } catch (e) {}
+          };
+          var ref = "";
+          try {
+            if (document.referrer && new URL(document.referrer).hostname !== h) ref = document.referrer;
+          } catch (e) {}
+          send("pageview", ref);
+          document.addEventListener("click", function (ev) {
+            var el = ev.target && ev.target.closest ? ev.target.closest("[data-goatcounter-click]") : null;
+            var name = el && el.getAttribute("data-goatcounter-click");
+            if (name) send("click:" + name.toLowerCase());
+          });
+          window.addEventListener("beforeprint", function () {
+            send("print/" + (document.documentElement.lang || "en"));
+          });
+        } catch (e) {}
       })();
     </script>
 

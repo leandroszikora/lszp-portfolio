@@ -1,0 +1,57 @@
+# Deploy the analytics collector Worker (worker/) to Cloudflare when it changes.
+#
+# Needs two repo secrets: CLOUDFLARE_API_TOKEN (edit Workers, D1 and R2, plus
+# Account Analytics read: the same token is stored as the Worker's SQL API
+# secret) and CLOUDFLARE_ACCOUNT_ID. R2 must be enabled on the account once.
+name: Deploy collector Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "worker/**"
+      - ".github/workflows/deploy-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Type-check and test
+        run: |
+          npm run typecheck
+          npm run test:worker
+
+      - name: Deploy
+        run: npx wrangler deploy --var ACCOUNT_ID:"$CLOUDFLARE_ACCOUNT_ID"
+
+      # The cron reads Analytics Engine through the SQL API with this secret.
+      - name: Set SQL API secret
+        run: printf %s "$CLOUDFLARE_API_TOKEN" | npx wrangler secret put ANALYTICS_SQL_TOKEN

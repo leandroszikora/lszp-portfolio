@@ -36,7 +36,7 @@
   "cta": "Hablemos de datos.",
   "builtWith": "Hecho con Astro + Claude Code",
   "source": "código",
-  "analyticsNote": "Este sitio cuenta visitas y clics con GoatCounter, sin cookies ni datos personales.",
+  "analyticsNote": "Este sitio cuenta visitas y clics con GoatCounter y con su propio colector en Cloudflare, sin cookies, direcciones IP ni datos personales.",
   "themeToggle": "Cambiar tema",
   "langSwitch": {
     "label": "Idioma"
