@@ -40,6 +40,14 @@ the three languages Leandro speaks.
   (regeneration command in that file's header comment). Regenerate whenever
   name, role, headline **or the site URL** change — all four are baked into
   the PNG, so a domain move needs it just as much as a new job title.
+- **Case-study social cards**: `public/og/<locale>/<slug>.png` (7 cases x 3
+  locales) are rendered from `design/og-case.html` (same brand as the home
+  card) by `design/make-og-cases.mjs`, which reads `src/data/<locale>/cases.json`.
+  Regenerate with `node design/make-og-cases.mjs` from the repo root (needs
+  Google Chrome; `CHROME=/path` overrides the binary) whenever a case title,
+  year or context label, or the template, changes — and when adding a case or
+  changing the site URL. `CaseStudy.astro` passes the card to `Base.astro` via
+  its `ogImage`/`ogImageAlt` props.
 - **Brand kit**: `design/brand.html` is the brand guide (palette with
   contrast, clear space, minimum size, the one-red-element rule, type,
   do/don't). The logo files in `public/brand/` and `public/favicon.svg` are

@@ -107,6 +107,8 @@ const otherCases = allCases.filter((c) => c.slug !== study.slug);
   description={study.summary}
   path={pageSubpath}
   ogType="article"
+  ogImage={`og/${locale}/${study.slug}.png`}
+  ogImageAlt={study.title}
 >
   <a class="skip-link" href="#main">{ui.skipToContent}</a>
   <div class="wrap">

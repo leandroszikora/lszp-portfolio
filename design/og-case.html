@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  Template for the per-case-study social cards (public/og/<locale>/<slug>.png,
+  1200x630). Same brand as design/og.html. Text comes from the query string:
+  ?title=...&kicker=...  Do not render by hand: design/make-og-cases.mjs reads
+  src/data/<locale>/cases.json and renders all 21 cards with headless Chrome.
+-->
+<html><head><meta charset="utf-8"><style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1200px; height: 630px; background: #FBFAF8; color: #1D1C1A;
+    font-family: "Avenir Next", "Futura", "Segoe UI", sans-serif;
+    padding: 0 90px; position: relative; overflow: hidden;
+  }
+  .rule-top { position: absolute; top: 70px; left: 90px; right: 90px; height: 1px; background: #E5E2DB; }
+  .rule-bot { position: absolute; bottom: 70px; left: 90px; right: 90px; height: 1px; background: #E5E2DB; }
+  img.mark { position: absolute; top: 108px; left: 90px; width: 56px; height: 56px; }
+  .text { position: absolute; left: 90px; right: 90px; top: 190px; bottom: 140px;
+    display: flex; flex-direction: column; justify-content: center; }
+  .kicker {
+    font-family: ui-monospace, Menlo, monospace; font-size: 22px; color: #C8102E;
+    letter-spacing: 1px; margin-bottom: 26px; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  h1 { font-size: 72px; font-weight: 600; letter-spacing: -2px; line-height: 1.06; }
+  h1 .stop { color: #C8102E; }
+  .name {
+    position: absolute; left: 90px; bottom: 100px;
+    font-family: ui-monospace, Menlo, monospace; font-size: 26px; color: #57544E;
+  }
+  .name b { color: #1D1C1A; font-weight: 600; }
+</style></head>
+<body>
+  <div class="rule-top"></div>
+  <img class="mark" src="../public/brand/ls-mark.svg" alt="">
+  <div class="text">
+    <div class="kicker" id="kicker"></div>
+    <h1 id="title"></h1>
+  </div>
+  <div class="name"><b>leandro szikora panaia</b> · leandroszikora.dev</div>
+  <div class="rule-bot"></div>
+  <script>
+    var q = new URLSearchParams(location.search);
+    var h1 = document.getElementById("title");
+    h1.append(q.get("title") || "");
+    h1.insertAdjacentHTML("beforeend", '<span class="stop">.</span>');
+    document.getElementById("kicker").textContent = q.get("kicker") || "";
+    // Shrink long titles until they fit the text box (max 3 lines at 72px).
+    var box = document.querySelector(".text");
+    var size = 72;
+    while (h1.scrollHeight + 70 > box.clientHeight && size > 40) {
+      size -= 2; h1.style.fontSize = size + "px";
+    }
+  </script>
+</body></html>
