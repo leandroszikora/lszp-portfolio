@@ -448,6 +448,82 @@
           "url": "https://github.com/leandroszikora/cat-shelter-management"
         }
       ]
+    },
+    {
+      "slug": "first-party-analytics-pipeline",
+      "year": "2026",
+      "contextLabel": "Public repository · lszp-portfolio",
+      "title": "First-Party Analytics Pipeline on the Free Tier",
+      "summary": "A cookieless collector Worker that turns portfolio visits into a bronze file and a gold table, and publishes the result as a public stats page, without touching GitHub Pages.",
+      "tech": [
+        "Cloudflare Workers",
+        "Analytics Engine",
+        "R2",
+        "D1",
+        "TypeScript"
+      ],
+      "diagram": "first-party-pipeline",
+      "diagramAlt": "Architecture diagram: the site on GitHub Pages sends a beacon to a collector Worker on a subdomain, which writes to Analytics Engine. A daily cron at 02:15 UTC copies yesterday's rows to an R2 bronze file and a D1 gold table. A public stats endpoint feeds the stats page, rebuilt each day.",
+      "diagramCaption": "One cross-origin beacon in, two storage layers out. The apex domain stays on GitHub Pages; only the t. subdomain runs code.",
+      "diagramLabels": {
+        "beacon": "POST /e",
+        "site": "Portfolio site",
+        "siteSub": "GitHub Pages · no cookies",
+        "worker": "Collector Worker",
+        "workerSub": "t.leandroszikora.dev",
+        "ae": "Analytics Engine",
+        "aeSub": "Raw rows · 90 days",
+        "cron": "Daily cron · 02:15 UTC",
+        "bronze": "Bronze · R2",
+        "bronzeSub": "NDJSON file per day",
+        "gold": "Gold · D1",
+        "goldSub": "daily_stats table",
+        "api": "GET /v1/stats",
+        "page": "Stats page",
+        "pageSub": "/stats · rebuilt daily"
+      },
+      "context": [
+        "GoatCounter already tells me how many people visit this portfolio. I wanted the same events in a pipeline I own, to practise the bronze and gold layers I design at work on a dataset small enough to inspect by hand, and to publish the result as a page anyone can read.",
+        "The site is static and hosted on GitHub Pages, so there is no backend to log from. Collecting data meant adding a small piece of infrastructure beside it."
+      ],
+      "constraints": [
+        "No cookies, no IP addresses and no visitor ID: each event stores only the page, the event name, the language, the referrer site, the country and the device class. That keeps the site free of a consent banner.",
+        "Free tier only. Each service has to fit its free allowance, and the pipeline has to keep working with nobody watching it.",
+        "GitHub Pages stays untouched: the apex domain keeps its DNS-only records, and the existing GoatCounter beacon keeps running."
+      ],
+      "decisions": [
+        {
+          "title": "A Worker on a subdomain, not a proxy in front of the site",
+          "detail": "Proxying the apex through Cloudflare would put every GitHub Pages certificate renewal at risk, because the validation request would no longer reach GitHub directly. The collector lives on t.leandroszikora.dev instead, and the beacon is cross-origin with a strict origin allow-list."
+        },
+        {
+          "title": "Analytics Engine for ingestion, with one data point per event",
+          "detail": "Writes are cheap and fall inside the free allowance. Each point holds the event, path, language, referrer host, country and device class, and nothing that identifies a person. Rows live there for 90 days, so they are a buffer, not the archive."
+        },
+        {
+          "title": "Bronze and gold from one daily job",
+          "detail": "A cron reads yesterday's rows through the SQL API, writes them unchanged as an NDJSON file in R2 (bronze), then replaces that day's rows in a D1 daily_stats table (gold). Rerunning a day gives the same result. Iceberg through Cloudflare Pipelines would have needed a paid plan, so the plain file won."
+        },
+        {
+          "title": "A static stats page instead of a live dashboard",
+          "detail": "A public GET /v1/stats endpoint serves 90 days of daily counts, cached for an hour. The site build fetches it once a day, draws static SVG charts without JavaScript, and keeps the last good answer if the collector is down."
+        }
+      ],
+      "outcome": [
+        "The pipeline runs end to end on free tiers, adds no cookies, and leaves the apex domain and its certificate as they were. The numbers on the public stats page come from it.",
+        "Writing it down also made the data contract explicit: renaming a click event changes what the page counts, which is why the page's aggregation has tests."
+      ],
+      "links": [
+        {
+          "label": "See the live stats page",
+          "url": "https://leandroszikora.dev/stats"
+        },
+        {
+          "label": "Read the collector code on GitHub",
+          "url": "https://github.com/leandroszikora/lszp-portfolio/tree/main/worker"
+        }
+      ],
+      "kind": "project"
     }
   ],
   "selectedSystems": [
@@ -488,6 +564,18 @@
         "GitHub Actions"
       ],
       "caseSlug": "multi-agent-portfolio"
+    },
+    {
+      "year": "2026",
+      "system": "First-party analytics pipeline",
+      "context": "Public (lszp-portfolio)",
+      "stack": [
+        "Cloudflare Workers",
+        "Analytics Engine",
+        "R2",
+        "D1"
+      ],
+      "caseSlug": "first-party-analytics-pipeline"
     },
     {
       "year": "2022–2023",

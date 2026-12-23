@@ -448,6 +448,82 @@
           "url": "https://github.com/leandroszikora/cat-shelter-management"
         }
       ]
+    },
+    {
+      "slug": "first-party-analytics-pipeline",
+      "year": "2026",
+      "contextLabel": "Repositori públic · lszp-portfolio",
+      "title": "Pipeline d'analítica propi al pla gratuït",
+      "summary": "Un Worker recol·lector sense galetes que converteix les visites del portfolio en un fitxer bronze i una taula gold, i publica el resultat en una pàgina d'estadístiques, sense tocar GitHub Pages.",
+      "tech": [
+        "Cloudflare Workers",
+        "Analytics Engine",
+        "R2",
+        "D1",
+        "TypeScript"
+      ],
+      "diagram": "first-party-pipeline",
+      "diagramAlt": "Diagrama d'arquitectura: el lloc a GitHub Pages envia un beacon a un Worker recol·lector en un subdomini, que escriu a Analytics Engine. Un cron diari a les 02:15 UTC copia les files d'ahir a un fitxer bronze a R2 i a una taula gold a D1. Un endpoint públic d'estadístiques alimenta la pàgina de stats, reconstruïda cada dia.",
+      "diagramCaption": "Entra un beacon entre orígens i surten dues capes d'emmagatzematge. El domini apex continua a GitHub Pages; només el subdomini t. executa codi.",
+      "diagramLabels": {
+        "beacon": "POST /e",
+        "site": "Lloc del portfolio",
+        "siteSub": "GitHub Pages · sense galetes",
+        "worker": "Worker recol·lector",
+        "workerSub": "t.leandroszikora.dev",
+        "ae": "Analytics Engine",
+        "aeSub": "Files crues · 90 dies",
+        "cron": "Cron diari · 02:15 UTC",
+        "bronze": "Bronze · R2",
+        "bronzeSub": "Fitxer NDJSON per dia",
+        "gold": "Gold · D1",
+        "goldSub": "taula daily_stats",
+        "api": "GET /v1/stats",
+        "page": "Pàgina de stats",
+        "pageSub": "/stats · cada dia"
+      },
+      "context": [
+        "GoatCounter ja em diu quanta gent visita aquest portfolio. Volia els mateixos esdeveniments en un pipeline propi, per practicar les capes bronze i gold que dissenyo a la feina sobre un dataset prou petit per revisar-lo a mà, i per publicar el resultat en una pàgina que qualsevol pugui llegir.",
+        "El lloc és estàtic i és a GitHub Pages, de manera que no hi ha cap backend on registrar res. Recollir dades implicava afegir-hi al costat una peça d'infraestructura."
+      ],
+      "constraints": [
+        "Sense galetes, sense adreces IP i sense identificador de visitant: cada esdeveniment desa només la pàgina, el nom de l'esdeveniment, l'idioma, el lloc de referència, el país i el tipus de dispositiu. Així el lloc no necessita cap bàner de consentiment.",
+        "Només pla gratuït. Cada servei ha de cabre a la seva quota gratuïta i el pipeline ha de continuar funcionant sense que ningú el vigili.",
+        "GitHub Pages queda intacte: el domini apex manté els registres només DNS i el beacon de GoatCounter continua funcionant."
+      ],
+      "decisions": [
+        {
+          "title": "Un Worker en un subdomini, no un proxy davant del lloc",
+          "detail": "Passar l'apex pel proxy de Cloudflare posaria en risc cada renovació del certificat de GitHub Pages, perquè la validació ja no arribaria directament a GitHub. El recol·lector viu a t.leandroszikora.dev i el beacon és entre orígens, amb una llista estricta d'orígens permesos."
+        },
+        {
+          "title": "Analytics Engine per a la ingesta, un punt de dades per esdeveniment",
+          "detail": "Les escriptures són barates i caben a la quota gratuïta. Cada punt desa esdeveniment, ruta, idioma, host de referència, país i tipus de dispositiu, i res que identifiqui una persona. Les files hi viuen 90 dies: són un buffer, no l'arxiu."
+        },
+        {
+          "title": "Bronze i gold des d'un únic job diari",
+          "detail": "Un cron llegeix les files d'ahir per l'API SQL, les escriu sense canvis com a fitxer NDJSON a R2 (bronze) i substitueix les files d'aquell dia en una taula daily_stats de D1 (gold). Reexecutar un dia dona el mateix resultat. Iceberg amb Cloudflare Pipelines hauria requerit un pla de pagament, així que va guanyar el fitxer pla."
+        },
+        {
+          "title": "Una pàgina estàtica de stats en lloc d'un dashboard en directe",
+          "detail": "Un endpoint públic GET /v1/stats serveix 90 dies de comptes diaris, amb memòria cau d'una hora. El build del lloc el consulta un cop al dia, dibuixa gràfics SVG estàtics sense JavaScript i conserva l'última resposta bona si el recol·lector no respon."
+        }
+      ],
+      "outcome": [
+        "El pipeline funciona de punta a punta en plans gratuïts, no afegeix galetes i deixa el domini apex i el seu certificat com estaven. Els números de la pàgina pública de stats en surten.",
+        "Escriure-ho també va deixar explícit el contracte de dades: reanomenar un esdeveniment de clic canvia el que compta la pàgina, i per això l'agregació de la pàgina té proves."
+      ],
+      "links": [
+        {
+          "label": "Veure la pàgina de stats en directe",
+          "url": "https://leandroszikora.dev/ca/stats"
+        },
+        {
+          "label": "Veure el codi del recol·lector a GitHub",
+          "url": "https://github.com/leandroszikora/lszp-portfolio/tree/main/worker"
+        }
+      ],
+      "kind": "project"
     }
   ],
   "selectedSystems": [
@@ -488,6 +564,18 @@
         "GitHub Actions"
       ],
       "caseSlug": "multi-agent-portfolio"
+    },
+    {
+      "year": "2026",
+      "system": "Pipeline d'analítica propi",
+      "context": "Públic (lszp-portfolio)",
+      "stack": [
+        "Cloudflare Workers",
+        "Analytics Engine",
+        "R2",
+        "D1"
+      ],
+      "caseSlug": "first-party-analytics-pipeline"
     },
     {
       "year": "2022–2023",
