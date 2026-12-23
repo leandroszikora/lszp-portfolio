@@ -14,7 +14,9 @@ export const LOCALES = ["en", "es", "ca"];
 const MAX_BODY = 2048;
 // Event names are the paths GoatCounter already gets ("case/slug",
 // "ext/email-footer", "print/en") behind a "click:" or "print" prefix.
-const EVENT_RE = /^[a-z0-9][a-z0-9:/_.-]{0,79}$/;
+// ASCII only, so 96 characters is the Analytics Engine index limit of 96 bytes;
+// real slide-click names reach 84.
+const EVENT_RE = /^[a-z0-9][a-z0-9:/_.-]{0,95}$/;
 const BOT_RE = /bot|crawl|spider|slurp|headless|lighthouse|preview|curl|wget|python|node-fetch|monitor/i;
 
 export type Device = "mobile" | "tablet" | "desktop";

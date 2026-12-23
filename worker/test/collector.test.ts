@@ -42,6 +42,24 @@ test("a click event keeps the name GoatCounter gets", async () => {
   await dispose();
 });
 
+test("the longest real slide-click name (84 characters) is accepted", async () => {
+  const name = "click:talk-slides/aumenta-la-eficiencia-de-tus-pipelines-de-datos-con-apache-airflow";
+  assert.equal(name.length, 84);
+  const { env, points, dispose } = await localEnv();
+  const res = await worker.fetch(beaconRequest({ e: name, p: "/es/", l: "es" }), env);
+  assert.equal(res.status, 204);
+  assert.equal(points[0].indexes?.[0], name);
+  await dispose();
+});
+
+test("an event name over the 96-byte index limit is rejected", async () => {
+  const { env, points, dispose } = await localEnv();
+  const res = await worker.fetch(beaconRequest({ e: "a".repeat(97), p: "/", l: "en" }), env);
+  assert.equal(res.status, 400);
+  assert.equal(points.length, 0);
+  await dispose();
+});
+
 const rejected: [string, Request, number][] = [
   ["foreign origin", beaconRequest({ e: "pageview", p: "/", l: "en" }, { Origin: "https://evil.example" }), 403],
   ["no origin", beaconRequest({ e: "pageview", p: "/", l: "en" }, { Origin: "" }), 403],
