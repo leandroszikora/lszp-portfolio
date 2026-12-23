@@ -3,6 +3,7 @@ import Base from "./Base.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import CaseDiagram from "../components/CaseDiagram.astro";
+import { currentEmployer, knowsAboutFrom } from "../lib/seo";
 import {
   localeHref,
   localeLinks,
@@ -40,6 +41,12 @@ interface Props {
   locale: Locale;
   study: CaseStudyData;
   allCases: CaseStudyData[];
+  experience: {
+    company: string;
+    end?: string | null;
+    upcoming?: boolean;
+    tech: string[];
+  }[];
   profile: {
     name: string;
     role: string;
@@ -82,7 +89,7 @@ interface Props {
   };
 }
 
-const { locale, study, allCases, profile, education, ui } = Astro.props;
+const { locale, study, allCases, experience, profile, education, ui } = Astro.props;
 const pageSubpath = `cases/${study.slug}/`;
 const homeHref = localeHref(locale);
 const langLinks = localeLinks(locale, pageSubpath);
@@ -94,6 +101,8 @@ const otherCases = allCases.filter((c) => c.slug !== study.slug);
   profile={profile}
   education={education}
   siteName={ui.siteName}
+  worksFor={currentEmployer(experience)}
+  knowsAbout={knowsAboutFrom(experience, allCases)}
   title={`${study.title} — ${profile.name}`}
   description={study.summary}
   path={pageSubpath}

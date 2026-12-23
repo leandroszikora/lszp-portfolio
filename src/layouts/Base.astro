@@ -23,6 +23,10 @@ export interface Props {
   };
   education: { school: string };
   siteName: string;
+  /** Current employer, for Person.worksFor. */
+  worksFor?: string;
+  /** Skills and technologies, for Person.knowsAbout. */
+  knowsAbout?: string[];
   title?: string;
   description?: string;
   /** Locale-relative page path (e.g. "cases/unity-catalog-data-mesh/"). */
@@ -39,6 +43,8 @@ const {
   profile,
   education,
   siteName,
+  worksFor,
+  knowsAbout = [],
   path = "",
   ogType = "website",
   noindex = false,
@@ -63,9 +69,10 @@ const ogImage = absAsset("og-image.png", site);
 const ogImageAlt = `${profile.name} — ${profile.role}`;
 const ogLocale = LOCALES[locale].ogLocale;
 
+const personId = `${localeAbsUrl(DEFAULT_LOCALE, site, "")}#person`;
 const personSchema = {
-  "@context": "https://schema.org",
   "@type": "Person",
+  "@id": personId,
   name: profile.name,
   jobTitle: profile.role,
   url: canonical,
@@ -74,6 +81,8 @@ const personSchema = {
   sameAs: [profile.linkedin, profile.github],
   // The site itself is published in these languages.
   knowsLanguage: [...LOCALE_CODES],
+  ...(worksFor && { worksFor: { "@type": "Organization", name: worksFor } }),
+  ...(knowsAbout.length > 0 && { knowsAbout }),
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: education.school,
@@ -82,6 +91,19 @@ const personSchema = {
     "@type": "PostalAddress",
     addressLocality: profile.location,
   },
+};
+
+const websiteSchema = {
+  "@type": "WebSite",
+  "@id": `${localeAbsUrl(locale, site, "")}#website`,
+  name: siteName,
+  url: localeAbsUrl(locale, site, ""),
+  inLanguage: locale,
+  author: { "@id": personId },
+};
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [personSchema, websiteSchema],
 };
 ---
 
@@ -156,7 +178,7 @@ const personSchema = {
       !noindex && (
         <script
           type="application/ld+json"
-          set:html={JSON.stringify(personSchema)}
+          set:html={JSON.stringify(jsonLd)}
         />
       )
     }

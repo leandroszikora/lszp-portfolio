@@ -3,6 +3,7 @@ import CaseStudy, { type CaseStudyData } from "../../../layouts/CaseStudy.astro"
 
 import profile from "../../../data/es/profile.json";
 import education from "../../../data/es/education.json";
+import experience from "../../../data/es/experience.json";
 import casesData from "../../../data/es/cases.json";
 import ui from "../../../data/es/ui.json";
 
@@ -26,6 +27,7 @@ const { study, allCases } = Astro.props;
   locale="es"
   study={study}
   allCases={allCases}
+  experience={experience}
   profile={profile}
   education={education}
   ui={ui}

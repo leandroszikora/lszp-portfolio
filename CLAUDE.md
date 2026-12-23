@@ -56,6 +56,10 @@ the three languages Leandro speaks.
   changes. Its fonts (Avenir Next, Helvetica Neue, Menlo) are macOS fonts;
   elsewhere PowerPoint substitutes them.
 - Static site, minimal inline JS only (theme + reveal). System font stacks.
+- **Machine-readable identity**: `Base.astro` emits one JSON-LD `@graph` (Person with
+  `worksFor` and `knowsAbout`, plus WebSite), both derived from the locale's
+  experience and cases data via `src/lib/seo.ts`. `src/pages/llms.txt.ts`
+  generates `/llms.txt` at build time from `src/data/en` (profile, cases, talks).
 - **Analytics**: cookieless GoatCounter beacon in `Base.astro` (no cookies,
   no personal data → no consent banner, which is why GA4 was rejected).
   Loaded `async` and last, and failure-tolerant: nothing on the page depends
