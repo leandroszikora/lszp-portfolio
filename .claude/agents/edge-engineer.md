@@ -30,6 +30,9 @@ proxied); you own the first-party analytics Worker on `t.leandroszikora.dev`.
   row counts.
 - The daily cron is idempotent: it rewrites `bronze/dt=<day>/events.ndjson`
   in R2 and replaces that day's `daily_stats` rows in one D1 batch.
+- R2 keeps bronze files for `BRONZE_RETENTION_DAYS` (`deploy-worker.yml`), then
+  a lifecycle rule deletes them for good. Nothing may depend on older files;
+  changing the length is Leandro's decision.
 - `GET /v1/stats` is public and cached one hour; its shape is a contract with
   the future `/stats` page.
 
