@@ -5,3 +5,5 @@ dist/
 npm-debug.log*
 .claude/settings.local.json
 .stats-cache/
+
+.obsidian-agents.local.json

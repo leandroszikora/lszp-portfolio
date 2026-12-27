@@ -186,7 +186,8 @@ HSTS-preloaded, so HTTP is never an option — "Enforce HTTPS" must stay on.
 ## Planning
 
 The backlog — features, pending changes and the decisions behind them — lives
-in a local, unversioned Obsidian vault at `~/Documents/Personales/Portfolio/lszp-portfolio`
+in a local, unversioned Obsidian vault; agents find the vault through the
+gitignored `.obsidian-agents.local.json` (`vaultPath`) at the repository root
 (`02-Estado/Roadmap.md` is the board). It also covers the GitHub profile, not
 just this repo. Anything with a date or a pending owner belongs there, not in
 this file: `CLAUDE.md` describes how the repo works, the vault tracks what is
