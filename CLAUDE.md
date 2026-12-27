@@ -82,7 +82,11 @@ the three languages Leandro speaks.
   visitor ID). A daily cron (02:15 UTC) reads yesterday's rows through the SQL
   API, writes `bronze/dt=YYYY-MM-DD/events.ndjson` to R2 and replaces that
   day's rows in the D1 `daily_stats` table; `GET /v1/stats` serves 90 days of
-  daily counts (views, events, locales, pages and referrer sites per day), cached one hour. The beacon sends the same events GoatCounter
+  daily counts (views, events, locales, pages and referrer sites per day), cached one hour.
+  An R2 lifecycle rule, set by `deploy-worker.yml` from `BRONZE_RETENTION_DAYS`,
+  permanently deletes each bronze file that many days after its upload;
+  `daily_stats` has no such limit, but its older days can no longer be rebuilt
+  from R2. The beacon sends the same events GoatCounter
   gets (pageview, `data-goatcounter-click` clicks as `click:<name>`, print) and
   skips localhost and `navigator.webdriver`. Anything it stores must stay in
   line with the footer `analyticsNote` in the three `ui.json` files. The
